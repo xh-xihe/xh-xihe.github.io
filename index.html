@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-400-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 
 <script type="application/ld+json">
 {
@@ -68,226 +68,166 @@
   } catch (e) {}
 })();
 </script>
+<noscript><style>
+  .cover,.portrait canvas,.tools,.pub-bar{display:none}
+  @media(max-width:840px){
+    .top{position:static}
+    .bar{height:auto;display:block;padding-block:14px}
+    .rail-nav{position:static;display:flex;flex-wrap:wrap;gap:0 16px;padding:0;border:0;box-shadow:none}
+    .rail-nav a{height:36px;font-size:14px}
+  }
+</style></noscript>
 </head>
 
 <body>
-<div class="ground" aria-hidden="true">
-  <i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="g4"></i>
-</div>
-<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到主要内容</span></a>
-
-<div class="shell">
-
-<!-- ═══════════════════════════════════════════════════════════════════
-     LEFT RAIL — identity, always visible on desktop
-     ═══════════════════════════════════════════════════════════════════ -->
-<header class="rail" id="rail">
-  <div class="rail-inner">
-
-    <div class="portrait">
-      <!-- Drop an 800×800 (or larger) square photo at assets/profile.jpg and it
-           appears automatically. Until then the monogram below is shown. -->
-      <img src="assets/profile.jpg" alt="Portrait of Xi He" width="168" height="168"
-           onerror="this.closest('.portrait').classList.add('no-photo'); this.remove();">
-      <span class="portrait-fallback" aria-hidden="true">XH</span>
-    </div>
-
-    <h1 class="rail-name">Xi He</h1>
-    <p class="rail-role">
-      <span class="en">Research Associate</span>
-      <span class="zh">助理研究员</span>
-    </p>
-    <p class="rail-aff">
-      <span class="en">Department of Physics<br>The University of Texas at Dallas</span>
-      <span class="zh">物理系<br>德克萨斯大学达拉斯分校</span>
-    </p>
-
-    <ul class="rail-links" role="list" lang="en">
-      <li><a href="mailto:xh.xihe@gmail.com" data-copy="xh.xihe@gmail.com">
-        <span class="mk" aria-hidden="true">✉️</span><span>xh.xihe@gmail.com</span></a></li>
-      <li><a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener">
-        <span class="mk" aria-hidden="true">🎓</span><span>Google Scholar</span></a></li>
-      <li><a href="https://github.com/xh-xihe" target="_blank" rel="noopener">
-        <span class="mk" aria-hidden="true">💻</span><span>GitHub</span></a></li>
-      <li><a href="cv.pdf" target="_blank" rel="noopener">
-        <span class="mk" aria-hidden="true">📄</span><span>Curriculum Vitae</span></a></li>
-      <li class="rail-loc">
-        <span class="mk" aria-hidden="true">📍</span><span>Richardson, TX, USA</span></li>
-    </ul>
-
-    <nav class="rail-nav" aria-label="Sections">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+<header class="top" id="rail">
+  <div class="wrap bar">
+    <a class="brand" href="#about"><svg aria-hidden="true" class="ico"><use href="#i-mark"/></svg>Xi He</a>
+    <nav class="rail-nav" id="sections" aria-label="Sections">
       <a href="#about"><span class="en">About</span><span class="zh">简介</span></a>
-      <a href="#research"><span class="en">Research</span><span class="zh">研究方向</span></a>
+      <a href="#research"><span class="en">Research</span><span class="zh">研究</span></a>
       <a href="#publications"><span class="en">Publications</span><span class="zh">论文</span></a>
       <a href="#talks"><span class="en">Talks</span><span class="zh">报告</span></a>
       <a href="#cv"><span class="en">Experience</span><span class="zh">履历</span></a>
       <a href="#contact"><span class="en">Contact</span><span class="zh">联系</span></a>
     </nav>
-
-    <div class="rail-tools">
-      <button id="theme-toggle" class="tool" aria-label="Switch colour theme">
-        <span class="mk ic-sun" aria-hidden="true">☀️</span>
-        <span class="mk ic-moon" aria-hidden="true">🌙</span>
-      </button>
-      <button id="lang-toggle" class="tool tool-text">
-        <span class="en">中文<span class="vh"> — switch to Chinese</span></span><span class="zh">EN<span class="vh"> — 切换到英文</span></span>
-      </button>
+    <div class="tools">
+      <button id="lang-toggle"><span class="en">中文<span class="vh"> — switch to Chinese</span></span><span class="zh">EN<span class="vh"> — 切换到英文</span></span></button>
+      <button id="theme-toggle" aria-label="Switch theme"><svg aria-hidden="true" class="ico"><use href="#i-sun"/></svg><svg aria-hidden="true" class="ico"><use href="#i-moon"/></svg><svg aria-hidden="true" class="ico"><use href="#i-auto"/></svg></button>
+      <button id="menu-toggle" aria-controls="sections" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" class="ico"><use href="#i-menu"/></svg><svg aria-hidden="true" class="ico"><use href="#i-close"/></svg></button>
     </div>
-
   </div>
 </header>
-
-
-<!-- ═══════════════════════════════════════════════════════════════════
-     MAIN
-     ═══════════════════════════════════════════════════════════════════ -->
 <main id="main">
-
-  <!-- ─────────────── ABOUT ─────────────── -->
-  <section id="about" class="sec">
-    <h2 class="sec-h"><span class="mk" aria-hidden="true">👋</span><span class="en">About</span><span class="zh">简介</span></h2>
-
-    <div class="prose">
-      <p class="lead">
-        <span class="en">I design quantum algorithms for machine learning and use AI to discover quantum error-correcting codes. I also study how video models track conversations and predict the consequences of actions.</span>
-        <span class="zh">我研究用于机器学习的量子算法，也用人工智能发现并验证量子纠错码。近期，我还在探索视频模型如何理解多人对话、预测动作的后果。</span>
-      </p>
-      <p>
-        <span class="en">I am a Research Associate in the <strong>Department of Physics</strong> at <strong>The University of Texas at Dallas</strong>, working with Prof. <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Bei Zeng</a>. Before Dallas I was a Postdoctoral Fellow at <strong>The Chinese University of Hong Kong</strong> (2022–2025) with Prof. Renbao Liu, and I received my Ph.D. in Physics from <strong>UESTC</strong> in 2021 under Prof. Xiaoting Wang.</span>
-        <span class="zh">我在<strong>德克萨斯大学达拉斯分校物理系</strong>任助理研究员，合作导师为 <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">曾蓓</a>教授。此前于 2022–2025 年在<strong>香港中文大学</strong>物理系从事博士后研究，合作导师为刘仁保教授；2021 年在<strong>电子科技大学</strong>获物理学博士学位，导师为王晓霆教授。</span>
-      </p>
-      <p>
-        <span class="en">I am always glad to hear from people working on quantum machine learning, quantum error correction, or data-driven approaches to quantum systems — <a href="mailto:xh.xihe@gmail.com">get in touch</a>.</span>
-        <span class="zh">欢迎在量子机器学习、量子纠错以及量子系统的数据驱动方法等方向交流合作——<a href="mailto:xh.xihe@gmail.com">欢迎来信</a>。</span>
-      </p>
+  <section id="about">
+    <div class="wrap hero">
+      <div class="hero-text">
+        <div class="identity">
+          <h1>Xi He</h1>
+          <p class="role"><span class="en">Research Associate in Physics</span><span class="zh">物理系助理研究员</span></p>
+          <p class="org"><span class="en">The University of Texas at Dallas</span><span class="zh">德克萨斯大学达拉斯分校</span></p>
+        </div>
+        <p class="intro"><span class="en">I design quantum algorithms for machine learning and use AI to discover and verify quantum error-correcting codes. I also study how video models learn the consequences of actions.</span><span class="zh">我研究面向机器学习的量子算法，用人工智能发现并验证量子纠错码，也探索视频模型如何学习动作与结果之间的关系。</span></p>
+        <div class="profiles"><a href="cv.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-cv"/></svg><span class="en">View CV</span><span class="zh">查看简历</span></a>
+<a href="mailto:xh.xihe@gmail.com" data-copy="xh.xihe@gmail.com" aria-label="Email xh.xihe@gmail.com" title="xh.xihe@gmail.com"><svg aria-hidden="true" class="ico"><use href="#i-email"/></svg><span class="en">Email</span><span class="zh">邮箱</span></a>
+<a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-scholar"/></svg>Google Scholar</a>
+<a href="https://github.com/xh-xihe" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-github"/></svg>GitHub</a></div>
+      </div>
+      <div class="portrait">
+        <canvas id="orbit" width="1380" height="1000" aria-hidden="true"></canvas>
+        <img src="assets/profile.jpg" width="800" height="800" alt="Xi He" fetchpriority="high">
+      </div>
     </div>
+  </section>
 
-    <h3 class="sub-h"><span class="mk" aria-hidden="true">📰</span><span class="en">News</span><span class="zh">近期动态</span></h3>
-    <ol class="news" role="list">
-      <li>
-        <time datetime="2026-12">Dec 2026</time>
-        <span class="mk" aria-hidden="true">📄</span>
+  <section id="research" class="wrap sec">
+    <div class="section-top">
+      <h2><span class="en">Selected research</span><span class="zh">代表性研究</span></h2>
+      <a class="more" href="#publications" id="see-all"><span class="en">All publications</span><span class="zh">全部论文</span><svg aria-hidden="true" class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="features">
+      <a class="feature" href="https://doi.org/10.1103/vn2w-p188" target="_blank" rel="noopener">
+        <div class="cover lattice"><canvas id="lattice" width="1080" height="510" aria-hidden="true"></canvas></div>
+        <div class="venue">PRX Intelligence <span>2026</span></div>
+        <h3><span class="en">Lean-verified quantum codes</span><span class="zh">量子纠错码的形式化验证</span><svg aria-hidden="true" class="ico"><use href="#i-out"/></svg></h3>
+        <p><span class="en">We used AI to discover 14,116 quantum codes and verified each one in Lean.</span><span class="zh">我们用人工智能发现了 14,116 个量子码，并用 Lean 逐一验证。</span></p>
+      </a>
+      <a class="feature" href="https://xh-xihe.github.io/upshot/" target="_blank" rel="noopener">
+        <div class="cover pong"><canvas id="pong" width="1080" height="510" aria-hidden="true"></canvas></div>
+        <div class="venue">arXiv <span>2026</span></div>
+        <h3><span class="en">Upshot: Game world models</span><span class="zh">Upshot 游戏世界模型</span><svg aria-hidden="true" class="ico"><use href="#i-out"/></svg></h3>
+        <p><span class="en">When a player hits a ball, does a video model predict the right change in its motion?</span><span class="zh">当玩家击球时，视频模型能否准确预测球的运动变化？</span></p>
+      </a>
+      <a class="feature" href="https://arxiv.org/abs/2610.29955" target="_blank" rel="noopener">
+        <div class="cover symmetry"><canvas id="symmetry" width="1080" height="510" aria-hidden="true"></canvas></div>
+        <div class="venue">arXiv <span>2026</span></div>
+        <h3><span class="en">Transversal diagonal gates</span><span class="zh">横向对角门的分类</span><svg aria-hidden="true" class="ico"><use href="#i-out"/></svg></h3>
+        <p><span class="en">We show how to classify transversal diagonal gates with a finite search beyond stabilizer codes.</span><span class="zh">我们证明了如何通过有限搜索对超出稳定子码范围的横向对角门进行分类。</span></p>
+      </a>
+    </div>
+    <div class="context">
+      <div class="news-column">
+        <h2><span class="en">News</span><span class="zh">近期动态</span></h2>
+        <ol class="news"><li>
+        <time datetime="2026-12"><span class="en">Dec 2026</span><span class="zh">2026 年 12 月</span></time>
+
         <p><span class="en">In <a href="https://xh-xihe.github.io/upshot/" target="_blank" rel="noopener">Upshot</a>, we measure how closely generated videos reproduce the effects of player actions. Try the side-by-side examples.</span>
-          <span class="zh">我们在 <a href="https://xh-xihe.github.io/upshot/" target="_blank" rel="noopener">Upshot</a> 中测量玩家操作对生成视频的影响，并与真实游戏逐帧对比。项目页提供了对照视频。</span></p>
-      </li>
-      <li>
-        <time datetime="2026-11">Nov 2026</time>
-        <span class="mk" aria-hidden="true">📄</span>
+          <span class="zh">我们在 <a href="https://xh-xihe.github.io/upshot/" target="_blank" rel="noopener">Upshot</a> 中测量玩家操作对生成视频的影响，并与真实游戏中的结果对比。项目页提供了对照视频。</span></p>
+      </li><li>
+        <time datetime="2026-11"><span class="en">Nov 2026</span><span class="zh">2026 年 11 月</span></time>
+
         <p><span class="en">Sirui Lu, Bei Zeng and I published our work on 14,116 Lean-verified quantum codes in <a href="https://doi.org/10.1103/vn2w-p188" target="_blank" rel="noopener">PRX Intelligence</a>.</span>
           <span class="zh">我与 Sirui Lu、曾蓓在 <a href="https://doi.org/10.1103/vn2w-p188" target="_blank" rel="noopener">PRX Intelligence</a> 发表了关于 14,116 个经 Lean 验证的量子码的研究。</span></p>
-      </li>
-      <li>
-        <time datetime="2026-11">Nov 2026</time>
-        <span class="mk" aria-hidden="true">📄</span>
+      </li><li>
+        <time datetime="2026-11"><span class="en">Nov 2026</span><span class="zh">2026 年 11 月</span></time>
+
         <p><span class="en">Our <a href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener">ACM Multimedia</a> paper asks how a wearable camera can tell when someone is speaking to its wearer.</span>
           <span class="zh">我们在 <a href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener">ACM Multimedia</a> 发表了关于第一视角视频的研究，探讨如何判断说话人是否在与相机佩戴者交谈。</span></p>
-      </li>
-      <li>
-        <time datetime="2026-10">Oct 2026</time>
-        <span class="mk" aria-hidden="true">📄</span>
+      </li></ol>
+        <details class="older">
+          <summary><span class="en">Earlier news</span><span class="zh">往期动态</span><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg></summary>
+          <ol class="news"><li>
+        <time datetime="2026-10"><span class="en">Oct 2026</span><span class="zh">2026 年 10 月</span></time>
+
         <p><span class="en">Our new preprint shows how to classify <a href="https://arxiv.org/abs/2610.29955" target="_blank" rel="noopener">transversal diagonal gates</a> using a finite search.</span>
           <span class="zh">新预印本给出了通过有限搜索对<a href="https://arxiv.org/abs/2610.29955" target="_blank" rel="noopener">横向对角门</a>进行分类的方法。</span></p>
-      </li>
-      <li>
-        <time datetime="2026-04">Apr 2026</time>
-        <span class="mk" aria-hidden="true">📄</span>
+      </li><li>
+        <time datetime="2026-04"><span class="en">Apr 2026</span><span class="zh">2026 年 4 月</span></time>
+
         <p><span class="en">New preprint with the Zeng group on the <em>variance geometry</em> of exact Pauli-detecting codes —
           <a href="https://arxiv.org/abs/2604.21800" target="_blank" rel="noopener">arXiv:2604.21800</a>.</span>
           <span class="zh">与曾蓓组合作的新预印本，研究精确 Pauli 探测码的<em>方差几何</em>——
           <a href="https://arxiv.org/abs/2604.21800" target="_blank" rel="noopener">arXiv:2604.21800</a>。</span></p>
-      </li>
-      <li>
-        <time datetime="2025-10">Oct 2025</time>
-        <span class="mk" aria-hidden="true">⚛️</span>
+      </li><li>
+        <time datetime="2025-10"><span class="en">Oct 2025</span><span class="zh">2025 年 10 月</span></time>
+
         <p><span class="en">Preprint on co-designing quantum codes with multi-agent systems, with a machine-certified catalogue of 14,116 codes —
           <a href="https://arxiv.org/abs/2510.20728" target="_blank" rel="noopener">arXiv:2510.20728</a>
           (<a href="https://github.com/xh-xihe/multi-agent-qcode-codesign" target="_blank" rel="noopener">code</a>).</span>
           <span class="zh">用多智能体系统协同设计量子码的预印本上线，并附上含 14,116 个经机器验证的量子码目录——
           <a href="https://arxiv.org/abs/2510.20728" target="_blank" rel="noopener">arXiv:2510.20728</a>
           （<a href="https://github.com/xh-xihe/multi-agent-qcode-codesign" target="_blank" rel="noopener">代码</a>）。</span></p>
-      </li>
-      <li>
-        <time datetime="2025-05">May 2025</time>
-        <span class="mk" aria-hidden="true">🎓</span>
+      </li><li>
+        <time datetime="2025-05"><span class="en">May 2025</span><span class="zh">2025 年 5 月</span></time>
+
         <p><span class="en">Joined the Department of Physics at UT Dallas as a Research Associate.</span>
           <span class="zh">加入 UT Dallas 物理系，任助理研究员。</span></p>
-      </li>
-      <li>
-        <time datetime="2024-11">Nov 2024</time>
-        <span class="mk" aria-hidden="true">📄</span>
+      </li><li>
+        <time datetime="2024-11"><span class="en">Nov 2024</span><span class="zh">2024 年 11 月</span></time>
+
         <p><span class="en">Preprint on distribution-alignment transfer fusion frameworks for quantum devices —
           <a href="https://arxiv.org/abs/2411.01822" target="_blank" rel="noopener">arXiv:2411.01822</a>.</span>
           <span class="zh">关于量子设备上分布对齐迁移融合框架的预印本上线——
           <a href="https://arxiv.org/abs/2411.01822" target="_blank" rel="noopener">arXiv:2411.01822</a>。</span></p>
-      </li>
-      <li>
-        <time datetime="2023-08">Aug 2023</time>
-        <span class="mk" aria-hidden="true">🎉</span>
+      </li><li>
+        <time datetime="2023-08"><span class="en">Aug 2023</span><span class="zh">2023 年 8 月</span></time>
+
         <p><span class="en"><em>CiT-Net</em> accepted at <strong>IJCAI 2023</strong>, presented in Macao SAR.</span>
           <span class="zh">合作论文 <em>CiT-Net</em> 被 <strong>IJCAI 2023</strong> 接收，并在澳门作报告。</span></p>
-      </li>
-    </ol>
+      </li></ol>
+        </details>
+      </div>
+      <div class="directions">
+        <h2><span class="en">Research interests</span><span class="zh">研究方向</span></h2>
+        <details><summary><span class="en">Quantum Machine Learning</span><span class="zh">量子机器学习</span><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg></summary><p><span class="en">I study when learning algorithms on quantum hardware can outperform classical methods and how to test that advantage.</span><span class="zh">研究量子设备上的学习算法在哪些条件下能超越经典方法，以及如何检验这种优势。</span></p></details>
+        <details><summary><span class="en">AI for Quantum Error Correction</span><span class="zh">人工智能驱动的量子纠错</span><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg></summary><p><span class="en">I use AI agents to search for quantum codes and Lean to verify their error-correction properties and logical gates.</span>
+          <span class="zh">用智能体搜索量子码，并用 Lean 形式化验证其纠错性质和逻辑门。</span></p></details>
+        <details><summary><span class="en">Learning from quantum measurements</span><span class="zh">从量子测量中学习</span><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg></summary><p><span class="en">Neural networks that learn the evolution and observable data of complex quantum systems, recovering signal that conventional estimators leave behind.</span>
+          <span class="zh">用神经网络学习复杂量子系统的演化与可观测数据，提取传统估计方法难以获取的信号。</span></p></details>
+        <details><summary><span class="en">Quantum transfer learning</span><span class="zh">量子迁移学习</span><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg></summary><p><span class="en">Transfer learning, domain adaptation and reinforcement learning recast as quantum problems — aligning distributions, subspaces and correlations on quantum hardware.</span>
+          <span class="zh">将迁移学习、域自适应与强化学习问题重构为量子问题——在量子硬件上对齐分布、子空间与相关性。</span></p></details>
+        <details><summary><span class="en">Video Understanding and World Models</span><span class="zh">视频理解与世界模型</span><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg></summary><p><span class="en">Can a model tell who is speaking to whom? Can it predict how far a ball moves after a hit? I study these questions with first-person video and controlled experiments in games.</span>
+          <span class="zh">模型能分清谁在和谁说话吗？能预测球被击中后会移动多远吗？我用第一视角视频和游戏中的对照实验研究这些问题。</span></p></details>
+      </div>
+    </div>
   </section>
 
-
-  <!-- ─────────────── RESEARCH ─────────────── -->
-  <section id="research" class="sec">
-    <h2 class="sec-h"><span class="mk" aria-hidden="true">🔬</span><span class="en">Research</span><span class="zh">研究方向</span></h2>
-    <ol class="topics" role="list">
-      <li>
-        <span class="topic-n">01</span>
-        <h3><span class="en">Quantum Machine Learning</span><span class="zh">量子机器学习</span></h3>
-        <p><span class="en">Machine-learning algorithms built for quantum devices, designed so that the advantage over the classical algorithm is provable or measurable — not assumed.</span>
-          <span class="zh">面向量子设备设计机器学习算法，使其相对经典算法的优势可被证明或被实测，而非仅停留于假设。</span></p>
-      </li>
-      <li>
-        <span class="topic-n">02</span>
-        <h3><span class="en">AI for Quantum Error Correction</span><span class="zh">人工智能驱动的量子纠错</span></h3>
-        <p><span class="en">I use AI agents to search for quantum codes and Lean to verify their error-correction properties and logical gates.</span>
-          <span class="zh">用智能体搜索量子码，并用 Lean 形式化验证其纠错性质和逻辑门。</span></p>
-      </li>
-      <li>
-        <span class="topic-n">03</span>
-        <h3><span class="en">Deep-Learning-Enhanced Quantum Information Extraction</span><span class="zh">深度学习增强的量子信息提取</span></h3>
-        <p><span class="en">Neural networks that learn the evolution and observable data of complex quantum systems, recovering signal that conventional estimators leave behind.</span>
-          <span class="zh">用神经网络学习复杂量子系统的演化与可观测数据，提取传统估计方法难以获取的信号。</span></p>
-      </li>
-      <li>
-        <span class="topic-n">04</span>
-        <h3><span class="en">Quantum Transfer &amp; Cross-Domain Learning</span><span class="zh">量子迁移与跨域学习</span></h3>
-        <p><span class="en">Transfer learning, domain adaptation and reinforcement learning recast as quantum problems — aligning distributions, subspaces and correlations on quantum hardware.</span>
-          <span class="zh">将迁移学习、域自适应与强化学习问题重构为量子问题——在量子硬件上对齐分布、子空间与相关性。</span></p>
-      </li>
-      <li>
-        <span class="topic-n">05</span>
-        <h3><span class="en">Video Understanding and World Models</span><span class="zh">视频理解与世界模型</span></h3>
-        <p><span class="en">Can a model tell who is speaking to whom? Can it predict how far a ball moves after a hit? I study these questions with first-person video and controlled experiments in games.</span>
-          <span class="zh">模型能分清谁在和谁说话吗？能预测球被击中后会移动多远吗？我用第一视角视频和游戏中的对照实验研究这些问题。</span></p>
-      </li>
-    </ol>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════════════
-       PUBLICATIONS
-
-       ▸ To add a paper, copy one <li class="pub"> block. The parts are:
-           data-type   preprint | journal | conference | patent   (drives the filter)
-           data-year   used only by the BibTeX export; the visible year is
-                       typed by hand into .pub-venue — keep the two in step
-           .pub-fig    the teaser. Either
-                         <svg><use href="#t-xxx"/></svg>   → a drawn diagram from the
-                                                             sprite at the bottom of this file
-                       or
-                         <img src="assets/papers/xxx.png" alt="">  → a real screenshot
-                       Real images win; just swap the element.
-           .me         wraps "Xi He" so it renders bold.
-       ═══════════════════════════════════════════════════════════════════ -->
-  <section id="publications" class="sec">
-    <h2 class="sec-h"><span class="mk" aria-hidden="true">📚</span><span class="en">Publications</span><span class="zh">论文</span></h2>
+  <section id="publications" class="wrap sec">
+    <h2 class="sec-h"><span class="en">Publications</span><span class="zh">论文</span></h2>
     <p class="sec-note">
-      <span class="en">Citation counts from <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>, refreshed <!--CITE-STAMP-->Dec 2026<!--/CITE-STAMP-->; the full list lives on <a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>. <span class="me">Bold</span> marks my name.</span>
-      <span class="zh">引用数据来自 <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>，更新于 <!--CITE-STAMP-ZH-->2026 年 12 月<!--/CITE-STAMP-ZH-->；完整列表见 <a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>。<span class="me">加粗</span>为本人。</span>
+      <span class="en">Citations from <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>, refreshed <!--CITE-STAMP-->Dec 2026<!--/CITE-STAMP-->. See my profile on <a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</span>
+      <span class="zh">引用数据来自 <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>，更新于 <!--CITE-STAMP-ZH-->2026 年 12 月<!--/CITE-STAMP-ZH-->。个人主页见 <a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>。</span>
     </p>
 
     <div class="pub-bar">
@@ -298,10 +238,10 @@
         <button type="button" data-filter="conference" aria-pressed="false"><span class="en">Conference</span><span class="zh">会议</span></button>
         <button type="button" data-filter="patent" aria-pressed="false"><span class="en">Patents</span><span class="zh">专利</span></button>
       </div>
-      <label class="pub-search">
-        <span class="mk" aria-hidden="true">🔍</span>
+      <label class="pub-search"><svg aria-hidden="true" class="ico"><use href="#i-search"/></svg>
+
         <input type="search" id="pub-search" autocomplete="off" spellcheck="false"
-               aria-label="Search publications" placeholder="Search title, venue, co-author…">
+               aria-label="Search publications" placeholder="Search papers…">
         <kbd>/</kbd>
       </label>
     </div>
@@ -655,6 +595,7 @@
 
     </ol>
 
+    <button id="expand-pubs" hidden><span class="en">Show all publications</span><span class="zh">查看全部论文</span><svg aria-hidden="true" class="ico"><use href="#i-plus"/></svg></button>
     <p id="pub-empty" class="sec-note" hidden>
       <span class="en">Nothing matches that search.</span><span class="zh">没有匹配的结果。</span>
     </p>
@@ -662,8 +603,8 @@
 
 
   <!-- ─────────────── TALKS ─────────────── -->
-  <section id="talks" class="sec">
-    <h2 class="sec-h"><span class="mk" aria-hidden="true">🎤</span><span class="en">Conference Talks</span><span class="zh">会议报告</span></h2>
+  <section id="talks" class="wrap sec">
+    <h2 class="sec-h"><span class="en">Conference Talks</span><span class="zh">会议报告</span></h2>
     <ol class="rows" role="list" lang="en">
       <li>
         <span class="row-when">Mar 2026</span>
@@ -700,15 +641,17 @@
 
 
   <!-- ─────────────── EXPERIENCE / CV ─────────────── -->
-  <section id="cv" class="sec">
-    <h2 class="sec-h"><span class="mk" aria-hidden="true">🧭</span><span class="en">Experience</span><span class="zh">履历</span></h2>
+  <section id="cv" class="wrap sec">
+    <h2 class="sec-h"><span class="en">Experience</span><span class="zh">履历</span></h2>
 
-    <h3 class="sub-h"><span class="mk" aria-hidden="true">🏢</span><span class="en">Positions</span><span class="zh">工作经历</span></h3>
+    <p class="bio"><span class="en">I am a Research Associate in the <strong>Department of Physics</strong> at <strong>The University of Texas at Dallas</strong>, working with Prof. <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Bei Zeng</a>. Before Dallas I was a Postdoctoral Fellow at <strong>The Chinese University of Hong Kong</strong> (2022–2025) with Prof. Renbao Liu, and I received my Ph.D. in Physics from <strong>UESTC</strong> in 2021 under Prof. Xiaoting Wang.</span>
+        <span class="zh">我在<strong>德克萨斯大学达拉斯分校物理系</strong>任助理研究员，合作导师为 <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">曾蓓</a>教授。此前于 2022–2025 年在<strong>香港中文大学</strong>物理系从事博士后研究，合作导师为刘仁保教授；2021 年在<strong>电子科技大学</strong>获物理学博士学位，导师为王晓霆教授。</span></p>
+    <h3 class="sub-h"><span class="en">Positions</span><span class="zh">工作经历</span></h3>
     <ol class="timeline" role="list">
       <li class="now">
         <span class="tl-when">2025 — <span class="en">present</span><span class="zh">至今</span></span>
         <div class="tl-body">
-          <h4><span class="mk" aria-hidden="true">💼</span><span class="en">Research Associate</span><span class="zh">助理研究员</span></h4>
+          <h4><span class="en">Research Associate</span><span class="zh">助理研究员</span></h4>
           <p class="tl-org"><img class="org-logo" src="assets/logos/utd.png" alt="UT Dallas" width="18" height="18" loading="lazy" decoding="async"><span lang="en">The University of Texas at Dallas</span> · <span class="en">Department of Physics</span><span class="zh">物理系</span></p>
           <p class="tl-note"><span class="en">with Prof. Bei Zeng</span><span class="zh">合作导师：曾蓓 教授</span></p>
         </div>
@@ -716,7 +659,7 @@
       <li>
         <span class="tl-when">2022 — 2025</span>
         <div class="tl-body">
-          <h4><span class="mk" aria-hidden="true">💼</span><span class="en">Postdoctoral Fellow</span><span class="zh">博士后研究员</span></h4>
+          <h4><span class="en">Postdoctoral Fellow</span><span class="zh">博士后研究员</span></h4>
           <p class="tl-org"><img class="org-logo" src="assets/logos/cuhk.png" alt="CUHK" width="18" height="18" loading="lazy" decoding="async"><span lang="en">The Chinese University of Hong Kong</span> · <span class="en">Department of Physics</span><span class="zh">物理系</span></p>
           <p class="tl-note"><span class="en">with Prof. Renbao Liu</span><span class="zh">合作导师：刘仁保 教授</span></p>
         </div>
@@ -724,19 +667,19 @@
       <li>
         <span class="tl-when">2020</span>
         <div class="tl-body">
-          <h4><span class="mk" aria-hidden="true">💼</span><span class="en">Research Intern</span><span class="zh">研究实习生</span></h4>
+          <h4><span class="en">Research Intern</span><span class="zh">研究实习生</span></h4>
           <p class="tl-org"><img class="org-logo" src="assets/logos/tencent.png" alt="Tencent" width="18" height="18" loading="lazy" decoding="async"><span lang="en">Tencent Holdings</span> · <span class="en">Tencent Quantum Laboratory</span><span class="zh">腾讯量子实验室</span></p>
           <p class="tl-note"><span class="en">with Jonathan Allcock · Jun–Aug 2020</span><span class="zh">导师：Jonathan Allcock · 2020 年 6–8 月</span></p>
         </div>
       </li>
     </ol>
 
-    <h3 class="sub-h"><span class="mk" aria-hidden="true">🏫</span><span class="en">Education</span><span class="zh">教育经历</span></h3>
+    <h3 class="sub-h"><span class="en">Education</span><span class="zh">教育经历</span></h3>
     <ol class="timeline" role="list">
       <li>
         <span class="tl-when">2017 — 2021</span>
         <div class="tl-body">
-          <h4><span class="mk" aria-hidden="true">🎓</span><span class="en">Ph.D. in Physics</span><span class="zh">物理学 博士</span></h4>
+          <h4><span class="en">Ph.D. in Physics</span><span class="zh">物理学 博士</span></h4>
           <p class="tl-org"><img class="org-logo" src="assets/logos/uestc.png" alt="UESTC" width="18" height="18" loading="lazy" decoding="async"><span lang="en">University of Electronic Science and Technology of China</span><br>
             <span class="en">Institute of Fundamental and Frontier Sciences</span><span class="zh">基础与前沿研究院</span></p>
           <p class="tl-note"><span class="en">Advisor: Prof. Xiaoting Wang · GPA 3.93 / 4.0</span><span class="zh">导师：王晓霆 教授 · GPA 3.93 / 4.0</span></p>
@@ -745,7 +688,7 @@
       <li>
         <span class="tl-when">2015 — 2017</span>
         <div class="tl-body">
-          <h4><span class="mk" aria-hidden="true">🎓</span><span class="en">M.Sc. in Radio Physics</span><span class="zh">无线电物理 硕士</span></h4>
+          <h4><span class="en">M.Sc. in Radio Physics</span><span class="zh">无线电物理 硕士</span></h4>
           <p class="tl-org"><img class="org-logo" src="assets/logos/uestc.png" alt="UESTC" width="18" height="18" loading="lazy" decoding="async"><span lang="en">University of Electronic Science and Technology of China</span><br>
             <span class="en">School of Physics and Electronics</span><span class="zh">物理电子学院</span></p>
           <p class="tl-note"><span class="en">Advisor: Prof. Qingyuan Wang · GPA 3.83 / 4.0</span><span class="zh">导师：王青元 教授 · GPA 3.83 / 4.0</span></p>
@@ -754,14 +697,14 @@
       <li>
         <span class="tl-when">2010 — 2014</span>
         <div class="tl-body">
-          <h4><span class="mk" aria-hidden="true">🎓</span><span class="en">B.Eng. in Electronic Engineering</span><span class="zh">电子工程 学士</span></h4>
+          <h4><span class="en">B.Eng. in Electronic Engineering</span><span class="zh">电子工程 学士</span></h4>
           <p class="tl-org"><img class="org-logo" src="assets/logos/uestc.png" alt="UESTC" width="18" height="18" loading="lazy" decoding="async"><span lang="en">University of Electronic Science and Technology of China</span><br>
             <span class="en">School of Physics and Electronics</span><span class="zh">物理电子学院</span></p>
         </div>
       </li>
     </ol>
 
-    <h3 class="sub-h"><span class="mk" aria-hidden="true">💰</span><span class="en">Grants</span><span class="zh">科研项目</span></h3>
+    <h3 class="sub-h"><span class="en">Grants</span><span class="zh">科研项目</span></h3>
     <ol class="rows rows-grant" role="list">
       <li>
         <span class="row-when">2023 — 2026</span>
@@ -780,19 +723,19 @@
       </li>
     </ol>
 
-    <h3 class="sub-h"><span class="mk" aria-hidden="true">🏆</span><span class="en">Honors</span><span class="zh">荣誉奖励</span></h3>
+    <h3 class="sub-h"><span class="en">Honors</span><span class="zh">荣誉奖励</span></h3>
     <ul class="honors" role="list">
-      <li><span class="mk" aria-hidden="true">🎖️</span><span class="yr">2020</span><span class="en">Academic Scholarship for Doctoral Students</span><span class="zh">博士研究生学业奖学金</span></li>
-      <li><span class="mk" aria-hidden="true">🎖️</span><span class="yr">2019</span><span class="en">Academic Scholarship for Doctoral Students</span><span class="zh">博士研究生学业奖学金</span></li>
-      <li><span class="mk" aria-hidden="true">🎖️</span><span class="yr">2018</span><span class="en">Academic Scholarship for Doctoral Students</span><span class="zh">博士研究生学业奖学金</span></li>
-      <li><span class="mk" aria-hidden="true">🎖️</span><span class="yr">2017</span><span class="en">Freshman Scholarship for Doctoral Students</span><span class="zh">博士新生奖学金</span></li>
-      <li><span class="mk" aria-hidden="true">🏅</span><span class="yr">2016</span><span class="en">Excellent Graduate Student</span><span class="zh">优秀研究生</span></li>
-      <li><span class="mk" aria-hidden="true">🎖️</span><span class="yr">2016</span><span class="en">Academic Scholarship for Master's Students</span><span class="zh">硕士研究生学业奖学金</span></li>
-      <li><span class="mk" aria-hidden="true">🎖️</span><span class="yr">2015</span><span class="en">Freshman Scholarship for Master's Students</span><span class="zh">硕士新生奖学金</span></li>
-      <li><span class="mk" aria-hidden="true">🌟</span><span class="yr">2011</span><span class="en">People's Scholarship</span><span class="zh">人民奖学金</span></li>
+      <li><span class="yr">2020</span><span class="en">Academic Scholarship for Doctoral Students</span><span class="zh">博士研究生学业奖学金</span></li>
+      <li><span class="yr">2019</span><span class="en">Academic Scholarship for Doctoral Students</span><span class="zh">博士研究生学业奖学金</span></li>
+      <li><span class="yr">2018</span><span class="en">Academic Scholarship for Doctoral Students</span><span class="zh">博士研究生学业奖学金</span></li>
+      <li><span class="yr">2017</span><span class="en">Freshman Scholarship for Doctoral Students</span><span class="zh">博士新生奖学金</span></li>
+      <li><span class="yr">2016</span><span class="en">Excellent Graduate Student</span><span class="zh">优秀研究生</span></li>
+      <li><span class="yr">2016</span><span class="en">Academic Scholarship for Master's Students</span><span class="zh">硕士研究生学业奖学金</span></li>
+      <li><span class="yr">2015</span><span class="en">Freshman Scholarship for Master's Students</span><span class="zh">硕士新生奖学金</span></li>
+      <li><span class="yr">2011</span><span class="en">People's Scholarship</span><span class="zh">人民奖学金</span></li>
     </ul>
 
-    <h3 class="sub-h"><span class="mk" aria-hidden="true">🤝</span><span class="en">Service</span><span class="zh">学术服务</span></h3>
+    <h3 class="sub-h"><span class="en">Service</span><span class="zh">学术服务</span></h3>
     <p class="service">
       <span class="service-label"><span class="en">Editorial Board Member</span><span class="zh">期刊编委</span></span>
       <span lang="en">Computer Science and Technology</span>
@@ -819,8 +762,8 @@
 
 
   <!-- ─────────────── CONTACT ─────────────── -->
-  <section id="contact" class="sec">
-    <h2 class="sec-h"><span class="mk" aria-hidden="true">📬</span><span class="en">Contact</span><span class="zh">联系方式</span></h2>
+  <section id="contact" class="wrap sec">
+    <h2 class="sec-h"><span class="en">Contact</span><span class="zh">联系方式</span></h2>
     <dl class="contact">
       <dt><span class="en">Email</span><span class="zh">邮箱</span></dt>
       <dd>
@@ -838,14 +781,10 @@
   </section>
 
 </main>
-
-<footer class="foot">
-  <p><span class="en">© <span class="yr-now">2026</span> Xi He · Hand-written static page — no trackers, no third-party requests.</span>
-     <span class="zh">© <span class="yr-now">2026</span> Xi He · 手写静态页面 — 无追踪脚本，无第三方请求。</span></p>
+<footer class="wrap foot">
+  <span>© <span class="yr-now">2026</span> Xi He</span>
+  <a class="more" href="#about"><span class="en">Back to top</span><span class="zh">返回顶部</span><svg aria-hidden="true" class="ico"><use href="#i-up"/></svg></a>
 </footer>
-</div><!-- /.shell -->
-
-
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 
@@ -857,6 +796,22 @@
      <svg><use …/></svg> inside .pub-fig for <img src="assets/papers/x.png" alt="">.
      ═══════════════════════════════════════════════════════════════════ -->
 <svg width="0" height="0" class="sprite" aria-hidden="true"><defs>
+<symbol id="i-mark" viewBox="0 0 24 24"><g stroke-width="1.35"><ellipse cx="12" cy="12" rx="11" ry="4.7" transform="rotate(-42 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.7" transform="rotate(42 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
+<symbol id="i-email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6l9 7 9-7"/></symbol>
+<symbol id="i-scholar" viewBox="0 0 24 24"><path d="M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path d="M9 21v-3.3c0-1 .4-1.6.7-2C6 15.3 4 14 4 10.5c0-1.3.5-2.6 1.5-3.6C5 5.6 5.1 4.2 5.6 3c1.9 0 3 1 4 1.6a14 14 0 0 1 5 0c1-.6 2.1-1.6 4-1.6.5 1.2.6 2.6.1 3.9 1 1 1.5 2.3 1.5 3.6 0 3.5-2 4.8-5.7 5.2.3.4.7 1 .7 2V21M9 19c-4 1-4-1-5-2l-1-.5"/></symbol>
+<symbol id="i-cv" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM14 2v6h5M9 12h6M9 16h5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3v18a9 9 0 0 0 0-18Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+
 <marker id="ah" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse">
   <path d="M0.5 0.8 L8 4 L0.5 7.2 Z" fill="currentColor"/>
 </marker>
@@ -1160,6 +1115,6 @@
 </symbol>
 </defs></svg>
 
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
