@@ -696,6 +696,7 @@ mark { background: var(--accent-soft); color: inherit; border-radius: var(--r1);
 .honors .yr { font-family: var(--font-mono); font-size: .75rem; color: var(--muted); padding-top: 2px; }
 
 .service { font-size: .9375rem; color: var(--text-2); line-height: 1.7; max-width: 62ch; }
+.service + .service { margin-top: 16px; }
 .service-label {
   display: block;
   font-size: .75rem; font-weight: 600;
