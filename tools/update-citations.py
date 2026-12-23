@@ -92,12 +92,16 @@ def main():
         blocks[i] = blk
     pubs = '<li class="pub"'.join(blocks)
 
-    stamp = date.today().strftime('%b %Y')
+    today = date.today()
+    stamp = today.strftime('%b %Y')
     html = head + pubs + tail
     html = re.sub(r'(<span class="en">Citation counts are kept on )',
                   r'\1', html)
     html = re.sub(r'<!--CITE-STAMP-->.*?<!--/CITE-STAMP-->',
                   f'<!--CITE-STAMP-->{stamp}<!--/CITE-STAMP-->', html, flags=re.S)
+
+    html = re.sub(r'<!--CITE-STAMP-ZH-->.*?<!--/CITE-STAMP-ZH-->',
+                  f'<!--CITE-STAMP-ZH-->{today.year} 年 {today.month} 月<!--/CITE-STAMP-ZH-->', html, flags=re.S)
 
     print(f'  {shown} entries carry a count, {total} citations in total, stamped {stamp}')
     if args.dry_run:
