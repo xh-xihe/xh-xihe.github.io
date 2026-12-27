@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-400-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 
 <script type="application/ld+json">
 {
@@ -69,7 +69,7 @@
 })();
 </script>
 <noscript><style>
-  .cover,.portrait canvas,.tools,.pub-bar{display:none}
+  .cover,.tools,.pub-bar{display:none}
   @media(max-width:840px){
     .top{position:static}
     .bar{height:auto;display:block;padding-block:14px}
@@ -81,9 +81,10 @@
 
 <body>
 <a class="skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
+<div class="shell" id="home">
 <header class="top" id="rail">
-  <div class="wrap bar">
-    <a class="brand" href="#about"><svg aria-hidden="true" class="ico"><use href="#i-mark"/></svg>Xi He</a>
+  <div class="bar">
+    <a class="brand" href="#home">Xi He</a>
     <nav class="rail-nav" id="sections" aria-label="Sections">
       <a href="#about"><span class="en">About</span><span class="zh">简介</span></a>
       <a href="#research"><span class="en">Research</span><span class="zh">研究</span></a>
@@ -99,29 +100,34 @@
     </div>
   </div>
 </header>
-<main id="main">
-  <section id="about">
-    <div class="wrap hero">
-      <div class="hero-text">
-        <div class="identity">
-          <h1>Xi He</h1>
+<aside class="profile" aria-labelledby="name">
+  <a href="assets/profile.jpg" target="_blank" rel="noopener" class="portrait">
+    <img src="portrait.jpg" width="640" height="640" fetchpriority="high" alt="Xi He">
+    <img class="playful" src="portrait-playful.jpg" width="640" height="640" alt="" fetchpriority="low">
+    <span class="vh en">Open original photo</span><span class="vh zh">查看原始照片</span>
+  </a>
+  <div class="identity">
+          <h1 id="name">Xi He</h1>
           <p class="role"><span class="en">Research Associate in Physics</span><span class="zh">物理系助理研究员</span></p>
           <p class="org"><span class="en">The University of Texas at Dallas</span><span class="zh">德克萨斯大学达拉斯分校</span></p>
         </div>
-        <p class="intro"><span class="en">I design quantum algorithms for machine learning and use AI to discover and verify quantum error-correcting codes. I also study how video models learn the consequences of actions.</span><span class="zh">我研究面向机器学习的量子算法，用人工智能发现并验证量子纠错码，也探索视频模型如何学习动作与结果之间的关系。</span></p>
-        <div class="profiles"><a href="cv.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-cv"/></svg><span class="en">View CV</span><span class="zh">查看简历</span></a>
-<a href="mailto:xh.xihe@gmail.com" data-copy="xh.xihe@gmail.com" aria-label="Email xh.xihe@gmail.com" title="xh.xihe@gmail.com"><svg aria-hidden="true" class="ico"><use href="#i-email"/></svg><span class="en">Email</span><span class="zh">邮箱</span></a>
-<a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-scholar"/></svg>Google Scholar</a>
-<a href="https://github.com/xh-xihe" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-github"/></svg>GitHub</a></div>
-      </div>
-      <div class="portrait">
-        <canvas id="orbit" width="1380" height="1000" aria-hidden="true"></canvas>
-        <img src="assets/profile.jpg" width="800" height="800" alt="Xi He" fetchpriority="high">
-      </div>
-    </div>
+  <div class="profiles">
+      <a href="mailto:xh.xihe@gmail.com" data-copy="xh.xihe@gmail.com" aria-label="Email xh.xihe@gmail.com" title="xh.xihe@gmail.com"><svg aria-hidden="true" class="ico"><use href="#i-email"/></svg>xh.xihe@gmail.com</a>
+      <a href="cv.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-cv"/></svg><span class="en">Curriculum vitae</span><span class="zh">查看简历</span></a>
+      <a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-scholar"/></svg>Google Scholar</a>
+      <a href="https://github.com/xh-xihe" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico"><use href="#i-github"/></svg>GitHub</a>
+  </div>
+</aside>
+<div class="content">
+<main id="main">
+  <section id="about">
+    <h2><span class="en">About me</span><span class="zh">个人简介</span></h2>
+    <p class="intro"><span class="en">I design quantum algorithms for machine learning and use AI to discover and verify quantum error-correcting codes. I also study how video models learn the consequences of actions.</span><span class="zh">我研究面向机器学习的量子算法，用人工智能发现并验证量子纠错码，也探索视频模型如何学习动作与结果之间的关系。</span></p>
+    <p class="bio"><span class="en">I work at <strong>UT Dallas</strong> with Prof. <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Bei Zeng</a>. I was a postdoctoral fellow with Prof. Renbao Liu at the Chinese University of Hong Kong (2022–2025). I earned my Ph.D. in physics at UESTC in 2021, advised by Prof. Xiaoting Wang.</span>
+        <span class="zh">我在德克萨斯大学达拉斯分校与 <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">曾蓓</a>教授合作。此前于 2022–2025 年在香港中文大学物理系从事博士后研究，合作导师为刘仁保教授；2021 年在电子科技大学获物理学博士学位，导师为王晓霆教授。</span></p>
   </section>
 
-  <section id="research" class="wrap sec">
+  <section id="research" class="sec">
     <div class="section-top">
       <h2><span class="en">Selected research</span><span class="zh">代表性研究</span></h2>
       <a class="more" href="#publications" id="see-all"><span class="en">All publications</span><span class="zh">全部论文</span><svg aria-hidden="true" class="ico"><use href="#i-arrow"/></svg></a>
@@ -223,7 +229,7 @@
     </div>
   </section>
 
-  <section id="publications" class="wrap sec">
+  <section id="publications" class="sec">
     <h2 class="sec-h"><span class="en">Publications</span><span class="zh">论文</span></h2>
     <p class="sec-note">
       <span class="en">Citations from <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>, refreshed <!--CITE-STAMP-->Dec 2026<!--/CITE-STAMP-->. See my profile on <a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</span>
@@ -603,7 +609,7 @@
 
 
   <!-- ─────────────── TALKS ─────────────── -->
-  <section id="talks" class="wrap sec">
+  <section id="talks" class="sec">
     <h2 class="sec-h"><span class="en">Conference Talks</span><span class="zh">会议报告</span></h2>
     <ol class="rows" role="list" lang="en">
       <li>
@@ -641,12 +647,10 @@
 
 
   <!-- ─────────────── EXPERIENCE / CV ─────────────── -->
-  <section id="cv" class="wrap sec">
+  <section id="cv" class="sec">
     <h2 class="sec-h"><span class="en">Experience</span><span class="zh">履历</span></h2>
 
-    <p class="bio"><span class="en">I am a Research Associate in the <strong>Department of Physics</strong> at <strong>The University of Texas at Dallas</strong>, working with Prof. <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Bei Zeng</a>. Before Dallas I was a Postdoctoral Fellow at <strong>The Chinese University of Hong Kong</strong> (2022–2025) with Prof. Renbao Liu, and I received my Ph.D. in Physics from <strong>UESTC</strong> in 2021 under Prof. Xiaoting Wang.</span>
-        <span class="zh">我在<strong>德克萨斯大学达拉斯分校物理系</strong>任助理研究员，合作导师为 <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">曾蓓</a>教授。此前于 2022–2025 年在<strong>香港中文大学</strong>物理系从事博士后研究，合作导师为刘仁保教授；2021 年在<strong>电子科技大学</strong>获物理学博士学位，导师为王晓霆教授。</span></p>
-    <h3 class="sub-h"><span class="en">Positions</span><span class="zh">工作经历</span></h3>
+        <h3 class="sub-h"><span class="en">Positions</span><span class="zh">工作经历</span></h3>
     <ol class="timeline" role="list">
       <li class="now">
         <span class="tl-when">2025 — <span class="en">present</span><span class="zh">至今</span></span>
@@ -762,7 +766,7 @@
 
 
   <!-- ─────────────── CONTACT ─────────────── -->
-  <section id="contact" class="wrap sec">
+  <section id="contact" class="sec">
     <h2 class="sec-h"><span class="en">Contact</span><span class="zh">联系方式</span></h2>
     <dl class="contact">
       <dt><span class="en">Email</span><span class="zh">邮箱</span></dt>
@@ -781,10 +785,12 @@
   </section>
 
 </main>
-<footer class="wrap foot">
+<footer class="foot">
   <span>© <span class="yr-now">2026</span> Xi He</span>
-  <a class="more" href="#about"><span class="en">Back to top</span><span class="zh">返回顶部</span><svg aria-hidden="true" class="ico"><use href="#i-up"/></svg></a>
+  <a class="more" href="#home"><span class="en">Back to top</span><span class="zh">返回顶部</span><svg aria-hidden="true" class="ico"><use href="#i-up"/></svg></a>
 </footer>
+</div>
+</div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 
@@ -796,7 +802,6 @@
      <svg><use …/></svg> inside .pub-fig for <img src="assets/papers/x.png" alt="">.
      ═══════════════════════════════════════════════════════════════════ -->
 <svg width="0" height="0" class="sprite" aria-hidden="true"><defs>
-<symbol id="i-mark" viewBox="0 0 24 24"><g stroke-width="1.35"><ellipse cx="12" cy="12" rx="11" ry="4.7" transform="rotate(-42 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.7" transform="rotate(42 12 12)"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></g></symbol>
 <symbol id="i-email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6l9 7 9-7"/></symbol>
 <symbol id="i-scholar" viewBox="0 0 24 24"><path d="M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22 10v7"/></symbol>
 <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 21v-3.3c0-1 .4-1.6.7-2C6 15.3 4 14 4 10.5c0-1.3.5-2.6 1.5-3.6C5 5.6 5.1 4.2 5.6 3c1.9 0 3 1 4 1.6a14 14 0 0 1 5 0c1-.6 2.1-1.6 4-1.6.5 1.2.6 2.6.1 3.9 1 1 1.5 2.3 1.5 3.6 0 3.5-2 4.8-5.7 5.2.3.4.7 1 .7 2V21M9 19c-4 1-4-1-5-2l-1-.5"/></symbol>
@@ -1115,6 +1120,6 @@
 </symbol>
 </defs></svg>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

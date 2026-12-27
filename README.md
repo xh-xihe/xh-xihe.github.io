@@ -10,6 +10,8 @@ Open `index.html` in a browser and it works.
 index.html      all content + the paper-teaser SVG sprite
 styles.css      design tokens and every rule
 script.js       theme, language, publication filter/search, BibTeX export
+portrait.jpg    watercolor portrait linked to assets/profile.jpg
+portrait-playful.jpg   cartoon variant for hover and keyboard focus
 cv.pdf          the published CV
                 (cv.tex is the source and is deliberately NOT published —
                  its LaTeX comments would be world-readable; keep it local
@@ -69,7 +71,7 @@ while it loads.
 
 - Edit the English and Chinese text together in `index.html`. The profile
   and selected research section link directly to the CV and publications.
-- The portrait ornament and the three research illustrations are drawn once
+- The three research illustrations are drawn once
   in `script.js`. When changing a featured project, update its link, venue,
   year, description and illustration together.
 - The publication list previews the first six entries in document order.

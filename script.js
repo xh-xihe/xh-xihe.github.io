@@ -512,7 +512,7 @@
 
 })();
 
-/* The portrait and three paper illustrations use static parametric drawings.
+/* The three paper illustrations use static parametric drawings.
    Draw once at the canvas resolution. No frame loop or external assets. */
 (function illustrations() {
   'use strict';
@@ -548,34 +548,6 @@
   }
   function dust(n) {
     for(let i=0;i<n;i++) disk(rnd()*360,rnd()*170,.12+rnd()**5*.7,'rgba(235,247,255,'+(rnd()*.55)+')');
-  }
-  function portrait() {
-    surface('orbit',552);
-    g.translate(276,200);
-    const ink = ramp(g.createLinearGradient(-215,-80,218,100),
-      ['#20add7','#2879ff','#484fee','#6756f9','#389cff']);
-    for(let i=-14;i<=14;i++) for(let j=-10;j<=10;j++) {
-      const a = 1-hypot(i/15,j/11);
-      if(a>0) disk(i*18,j*18,1.05,'rgba(69,137,228,'+(a*.48)+')');
-    }
-    // Interlaced tilted orbits with varying eccentricity and phase.
-    for(let k=0;k<=62;k++) {
-      let u=k/62, pts=[];
-      const a=-.78+u*1.19, rx=226-35*sin(u*PI)+15*cos(u*tau), ry=90+50*sin(u*PI);
-      for(let j=0;j<264;j++) {
-        const t=tau*j/264, x=rx*cos(t), y=ry*sin(t)+13*sin(t*3+u*4);
-        pts.push([x*cos(a)-y*sin(a),x*sin(a)+y*cos(a)]);
-      }
-      g.globalAlpha=.28+.32*(cos(u*tau)**2);
-      stroke(pts,ink,.78,true);
-    }
-    g.globalAlpha=1;
-    for(const [rx,ry,angle,t,r] of [[254,126,-.37,3.53,5],[218,143,.57,3.09,3.3],[232,151,-.48,5.85,4],[221,124,.48,.34,5.8],[205,155,-.51,2,3.8]]) {
-      const x=rx*cos(t)*cos(angle)-ry*sin(t)*sin(angle), y=rx*cos(t)*sin(angle)+ry*sin(t)*cos(angle);
-      g.beginPath();g.ellipse(0,0,rx,ry,angle,0,tau);g.strokeStyle='#4d89ee68';g.lineWidth=.85;g.stroke();
-      glow(x,y,3*r,'#5689ff55');disk(x,y,r+1.3,'#ffffff');
-      disk(x,y,r,ink);
-    }
   }
   function lattice() {
     surface('lattice',360);
@@ -681,6 +653,6 @@
     }
     g.globalAlpha=1;
   }
-  if(!document.getElementById('orbit').getContext('2d'))return;
-  portrait(); lattice(); pong(); symmetry();
+  if(!document.getElementById('lattice').getContext('2d'))return;
+  lattice(); pong(); symmetry();
 })();
