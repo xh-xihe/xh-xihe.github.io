@@ -62,13 +62,22 @@ The `data-preview` key on each figure selects a scene in `previews.js`.
 The static thumbnail stays in the markup for reduced motion, disabled
 scripts, and the **Static figures** button. New papers can omit the key.
 
-- [Upshot project](https://xh-xihe.github.io/upshot/#pong) supplies
-  [the muted clip](https://xh-xihe.github.io/upshot/Upshot_files/videos/pong_return_s0.mp4)
-  saved as `upshot-demo.mp4`. The thumbnail shows the Game and Upshot detail panels.
+- [Upshot](https://xh-xihe.github.io/upshot/#sf3) plays the Game panel of the
+  [original Street Fighter III demo](https://xh-xihe.github.io/upshot/Upshot_files/videos/sf3_strike_R016.mp4)
+  via CSS clipping at the project's playback speed. Game footage © Capcom.
+- [MSIU-Bench scene by RDNE Stock project](https://www.pexels.com/video/business-people-having-a-break-7491473/)
+  and [Talking to Me scene by ANTONI SHKRABA production](https://www.pexels.com/video/a-man-and-a-woman-talking-to-the-camera-8135647/)
+  are silent, cropped examples under the [Pexels license](https://www.pexels.com/license/).
+  Neither is an experimental sample or an endorsement.
 - [SSLP Classification](https://github.com/xh-xihe/sslp-classification/blob/main/docs/assets/banner.gif)
   supplies the project banner saved as `gates.gif`. The thumbnail frames its right side.
-- The other animations are original conceptual illustrations. Their synthetic
-  data and diagrams explain the ideas without reporting experimental results.
+- The figure tours follow the published figures in `assets/papers/` and
+  [Fig. 1 of the co-design paper](https://arxiv.org/html/2510.20728v1#S1.F1)
+  in `codesign.png`. Paths, highlights and step labels are explanatory overlays.
+- The remote sensing illustration uses [NASA astronaut photo ISS062-E-121160](https://science.nasa.gov/earth/earth-observatory/meandering-mississippi-river-147001/)
+  from Expedition 62, ISS Crew Earth Observations Facility and Earth Science and
+  Remote Sensing Unit, Johnson Space Center. The colour mask is a simple illustrative
+  threshold overlay. Other conceptual animations also use synthetic examples.
 
 ### Paper figures
 

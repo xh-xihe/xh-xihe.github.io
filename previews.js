@@ -6,10 +6,9 @@
   if (!toggle || !window.IntersectionObserver || !window.CanvasRenderingContext2D) return;
   const {sin, cos, PI} = Math, tau = 2 * PI;
   const mint = '#60f2d3', gold = '#ffce75', blue = '#75baff', red = '#ff897e',
-    lilac = '#bc9cff', white = '#eff9ff', ink = '#101930', thin = '#b8daff42';
+    white = '#eff9ff', ink = '#101930', thin = '#b8daff42';
   const mix = (a,b,p) => a + (b-a)*p;
-  const steps = (n, fn) => Array.from({length:n+1}, (_,i) => fn(i/n,i));
-  const polar = (x,y,a,r) => [x+r*cos(a),y+r*sin(a)];
+  const steps = (n, fn) => Array.from({length:n+1}, (_,i) => fn(n ? i/n : 0,i));
   let ctx;
   function path(points, color, width=2, fill) {
     ctx.beginPath();
@@ -39,86 +38,145 @@
     rect(0,0,240,150,gradient);
     for(let x=8;x<240;x+=16) for(let y=8;y<150;y+=16) rect(x,y,1.4,1.4,'#d6f1ff29');
   }
-  function conversation(t,pov) {
-    const turn=Math.floor(t/2.2), f=t/2.2%1;
-    const faces=pov ? [[78,54],[175,54],[120,109]] : [[52,85],[120,34],[188,85]];
-    const speaker=pov?0:turn%3, listener=pov?1+turn%2:(speaker+1)%3;
-    if(pov) {
-      for(const x of [18,222]) for(const y of [12,118])
-        path([[x,y+(y<60?12:-12)],[x,y],[x+(x<100?12:-12),y]],blue);
+  // Each stage is a caption, a focal point and one or more traces in
+  // the original figure's coordinates. Keep diagrams and data intact.
+  const tours={
+    'qcode-agents':[520,221,[
+      ['Synthesis',100,44,[38,38,78,38,137,38,174,38]],
+      ['Code search',168,160,[76,160,147,160,218,160,270,160]],
+      ['Reconstruction',328,147,[286,165,337,165,349,126,349,98]],
+      ['Lean verification',420,99,[358,101,402,101,446,101,470,101]]
+    ]],
+    gates:[530,364,[
+      ['Researcher',86,125,[36,142,36,66,131,66]],
+      ['Agent synthesis',197,78,[159,66,159,156]],
+      ['Search',304,167,[172,171,261,171,294,171,345,171]],
+      ['Independent audit',261,265,[168,270,409,270,409,216]]
+    ]],
+    variance:[520,166,[
+      ['Code spectrum',82,73,[31,73,121,73]],
+      ['Stabilizer points',232,73,[191,73,228,73,252,73,270,73]],
+      ['Symmetry constraint',430,79,[404,51,474,51],[404,51,439,73],[474,51,439,73]]
+    ]],
+    fusion:[520,161,[
+      ['Encoding',99,79,[48,44,140,44],[48,124,140,124]],
+      ['Quantum channel',281,78,[183,47,218,80,242,80,290,80,332,80],[183,123,218,94,332,94]],
+      ['Prediction',433,87,[353,87,399,87,471,87,471,128]]
+    ]],
+    metrology:[486,157,[
+      ['Driving force',89,78,[25,74,95,74]],
+      ['Coupling g₁',146,62,[95,40,192,75]],
+      ['Coupling g₂',251,65,[196,40,300,75]],
+      ['Oscillator chain',360,61,[301,39,348,57,384,57,443,57]]
+    ]],
+    qtca:[520,329,[
+      ['Two domains',258,88,[39,78,150,78],[479,78,369,78]],
+      ['Feature mapping',257,167,[148,119,175,191],[378,118,351,191]],
+      ['Shared space',262,242,[199,252,316,252]],
+      ['Prediction',384,244,[359,248,439,248]]
+    ]],
+    qcda:[520,457,[
+      ['Source classes',113,173,[116,238,116,114]],
+      ['Adaptation',275,170,[248,177,336,177]],
+      ['Target classes',405,166,[403,112,403,202]],
+      ['Decision boundary',406,322,[316,317,515,317]]
+    ]],
+    qsa:[520,318,[
+      ['PCA',259,102,[91,75,91,161],[417,75,417,161]],
+      ['Align subspaces',169,187,[122,189,205,189]],
+      ['Transfer classifier',338,210,[313,253,380,151]]
+    ]],
+    qca:[520,496,[
+      ['Decorrelation',251,109,[119,111,402,111]],
+      ['Alignment',257,223,[361,160,156,288]],
+      ['Classification',261,362,[117,363,409,363]],
+      ['Decision boundary',406,361,[319,335,501,389]]
+    ]],
+    qlle:[520,567,[
+      ['Local neighbors',237,173,[239,174,221,140],[239,174,195,162],[239,174,277,188],[239,174,245,201]],
+      ['Embedding',238,293,[197,162,197,397],[239,174,239,414],[277,188,277,426]],
+      ['Preserve weights',234,416,[240,414,217,385],[240,414,196,413],[240,414,277,423],[240,414,222,442]]
+    ]],
+    citnet:[520,122,[
+      ['Feature map',89,60,[47,63,104,63,128,30]],
+      ['Learn offsets',230,48,[140,32,200,32,272,32]],
+      ['Kernel weights',353,45,[298,33,361,33,408,61]],
+      ['Deformable sampling',444,67,[414,77,436,55,465,48,483,73,453,95,421,83]]
+    ]],
+    'pat-ridge':[520,367,[
+      ['Ridge line',235,125,[124,122,400,122]],
+      ['Coupling region',256,178,[215,103,215,260],[305,103,305,260]],
+      ['Second ridge',244,249,[396,243,125,243]]
+    ]],
+    'pat-filter':[520,280,[
+      ['Input line',168,81,[93,96,187,96,255,96]],
+      ['Coupled cavities',284,136,[187,67,187,208],[256,67,256,208],[324,67,324,208],[391,67,391,208]],
+      ['Output line',365,190,[256,184,501,184]]
+    ]],
+    'pat-omt':[520,635,[
+      ['Common port',263,353,[263,427,263,297]],
+      ['Mirror symmetry',260,297,[262,294,170,334,109,334],[262,294,358,334,413,334]],
+      ['Axial branch',265,192,[264,282,264,119]]
+    ]]
+  };
+  const ease=p=>p*p*(3-2*p);
+  const clamp=p=>Math.min(1,Math.max(0,p));
+  function caption(title,index,count,progress) {
+    rect(0,123,240,27,'#142741');
+    label(120,141,title,white,14);
+    for(let i=0;i<count;i++) {
+      const x=240*i/count, width=240/count-1;
+      rect(x,147,width,3,'#3b526a');
+      if(i<=index) rect(x,147,width*(i===index?progress:1),3,mint);
     }
-    const [sx,sy]=faces[speaker], [dx,dy]=faces[listener];
-    const arc=u=>[mix(sx,dx,u),mix(sy,dy,u)-18*sin(PI*u)];
-    path(steps(40,arc),thin,3);
-    for(let j=0;j<5;j++) dot(...arc((f*2+j*.06)%1),gold,1.2+j*.65,j===4);
-    faces.forEach(([x,y],i)=>{
-      const talking=i===speaker, color=talking?gold:i===listener?mint:blue;
-      if(pov && i===2) {
-        oval(x,y,15,15,0,color,ink); dot(x,y,color,7,true); return;
-      }
-      if(talking) for(let j=0;j<3;j++) {
-        const r=23+j*5+sin(17*t)*2;
-        path(steps(12,u=>polar(x,y,-1.05+u*.64,r)),gold,2);
-      }
-      oval(x,y,21,21,0,color,ink);
-      const offset=talking?(dx-x)*.047:0;
-      for (const a of [-7,7]) dot(x+a+offset,y-4,color,2.6);
-      if(talking) oval(x+offset,y+7,5,3+2*sin(17*t),0,null,color);
-      else path(steps(12,u=>[x-6+u*12,y+5+3*sin(u*PI)]),color);
-    });
   }
-  function quantum(key,t,p) {
-    if(key==='qcode-agents') {
-      const vertices=steps(5,(_,i)=>polar(78,66,i*PI/3+t*.21,44));
-      vertices.forEach((v,i)=>{
-        path([v,vertices[(i+1)%6],vertices[(i+3)%6]],thin);
-        dot(...v,i<(t*3)%7?mint:blue,5,true);
-      });
-      path([[129,66],[150,66]],blue);
-      dot(129+21*(t%1),66,white,3);
-      path([[184,29],[214,40],[210,80],[184,100],[158,80],[154,40],[184,29]],mint,2,mint+'21');
-      path([[169,63],[180,74],[200,51]],mint,5);
-      label(183,118,'Lean');
-    } else if(key==='variance') {
-      const torus=(a,b)=>{
-        const r=60+29*cos(b);
-        return [120+r*cos(a),65+.4*r*sin(a)+19*sin(b)+.17*r*cos(a)];
-      };
-      for(let i=0;i<26;i++) path(steps(32,u=>torus(i*tau/26+t*.18,u*tau)),thin,1);
-      for(let j=0;j<10;j++) path(steps(64,u=>torus(u*tau,j*tau/10)),blue+'86',1);
-      path(steps(100,u=>torus(u*tau,3*u*tau)),mint,2.5);
-      dot(...torus(t,3*t),gold,5,true);
-    } else if(key==='gates') {
-      for(let j=0;j<4;j++) {
-        const y=24+j*28;
-        path([[22,y],[220,y]],thin,2);
-        dot(24,y,blue,4); dot(216,y,mint,4);
-        for(const x of [78,154]) {
-          oval(x,y,11,11,0,x===78?blue:mint,ink);
-          path([[x,y],polar(x,y,(x===78?1:-1)*t+j*PI/2,8)],white);
-        }
-        dot(25+189*((t*.32)%1),y,gold,3,true);
-      }
-    } else if(key==='metrology') {
-      path([[20,65],[220,65]],thin); path([[120,9],[120,122]],thin);
-      oval(120,65,31,31,0,thin);
-      const a=t*.7, r=1+.63*p;
-      for(let i=5;i>0;i--) oval(120,65,8*i*r,8*i/r,a,i===4?mint:null,mint+'24');
-      path([polar(120,65,a+PI,45*r),polar(120,65,a,45*r)],mint);
-      dot(...polar(120,65,a,45*r),gold,4,true);
-      label(216,58,'x'); label(134,18,'p');
-    } else if(key==='fusion') {
-      for(const sign of [-1,1]) {
-        const route=u=>[24+192*u,65+sign*38*(1-Math.tanh((u-.42)*6))/2+7*sin(u*15-t*2)];
-        path(steps(50,route),sign>0?blue:gold);
-        for(let j=0;j<8;j++) {
-          const f=(j/8+t*.26)%1;
-          dot(...route(f),f>.52?mint:sign>0?blue:gold,4);
-        }
-      }
-      oval(120,65,22,44,0,mint,mint+'20');
-      dot(120,65,white,4,true);
+  function trace(points,progress,scale) {
+    const n=points.length/2-1;
+    const value=Math.min(n-.0001,n*progress), k=Math.floor(value)*2;
+    const x=mix(points[k],points[k+2],value%1), y=mix(points[k+1],points[k+3],value%1);
+    const line=steps(k/2,(_,j)=>[points[j*2],points[j*2+1]]);
+    line.push([x,y]);
+    path(line,'#ffffffbc',3.8/scale);
+    path(line,'#007c89',2/scale);
+    dot(x,y,white,5/scale);
+    dot(x,y,'#d95427',3.5/scale,true);
+  }
+  function diagram(key,source,t) {
+    const [w,h,stages]=tours[key];
+    const phase=t/2.35%stages.length, index=Math.floor(phase), u=phase%1;
+    const [title,x,y,...paths]=stages[index];
+    // Start and finish on the full diagram, easing between focal points.
+    const previous=stages[(index+stages.length-1)%stages.length];
+    const k=ease(clamp(u*3.3));
+    const zoom=ease(clamp(Math.min(phase,stages.length-phase)*1.7));
+    const scale=Math.min(234/w,117/h)*(1+zoom*(w/h<1.3?1.05:.64));
+    const offset=(size,extent,focus)=>extent*scale<=size?(size-extent*scale)/2:
+      Math.max(size-extent*scale,Math.min(0,size/2-scale*focus));
+    rect(0,0,240,150,'#fff');
+    ctx.save();
+    ctx.translate(offset(240,w,mix(previous[1],x,k)),offset(123,h,mix(previous[2],y,k)));
+    ctx.scale(scale,scale);
+    ctx.drawImage(source,0,0,w,h);
+    ctx.globalAlpha=clamp(u*8)*clamp((1-u)*8);
+    for(const route of paths) trace(route,ease(clamp((u-.08)*1.2)),scale);
+    ctx.restore();
+    caption(title,index,stages.length,u);
+  }
+
+  // A small illustrative colour mask, never a prediction from the paper.
+  function landscape(img) {
+    const out=document.createElement('canvas');
+    out.width=480; out.height=300;
+    const pen=out.getContext('2d');
+    pen.drawImage(img,0,0,480,300);
+    const pixels=pen.getImageData(0,0,480,300), data=pixels.data;
+    for(let i=0;i<data.length;i+=4) {
+      const r=data[i],g=data[i+1],b=data[i+2];
+      const color=r<80?[28,111,109]:g>192?[255,209,113]:r>b+18?[230,140,85]:[114,177,146];
+      for(let c=0;c<3;c++) data[i+c]=color[c];
     }
+    pen.putImageData(pixels,0,0);
+    return out;
   }
   // Model clouds have deterministic positions so points can be followed.
   function cloud(x,y,a,w,h,c,n=28) {
@@ -128,21 +186,7 @@
     }
   }
   function domains(key,p) {
-    if(key==='qca') {
-      const a=mix(-.7,.7,p), w=32+23*Math.abs(1-2*p), h=32-12*Math.abs(1-2*p);
-      oval(154,64,55,20,.7,gold,gold+'1a');
-      const x=86+68*p;
-      oval(x,64,w,h,a,mint,mint+'1a'); cloud(x,64,a,w-5,h-4,mint);
-    } else if(key==='qsa') {
-      for(const [a,c] of [[-.65,gold],[.68-p*1.33,mint]]) {
-        const plane=(u,v)=>[120+u*76+v*17,64+u*50*a+v*22];
-        for(let j=-4;j<=4;j++) {
-          path([plane(j/4,-1),plane(j/4,1)],c+'94',1);
-          path([plane(-1,j/4),plane(1,j/4)],c+'94',1);
-        }
-        for(let j=0;j<14;j++) dot(...plane(sin(j*7)*.86,cos(j*3)*.8),c,3.3);
-      }
-    } else if(key==='qksa') {
+    if(key==='qksa') {
       for(let j=-6;j<=6;j++) {
         const surface=(x,y)=>[120+x*72+16*y,72+y*28+p*(20-33*(x*x+y*y))];
         path(steps(24,u=>surface(j/6,2*u-1)),thin,1);
@@ -158,34 +202,18 @@
       const data=u=>[37+174*u,91-57*u+sin(31*u)*12+8*cos(17*u)];
       steps(12,u=>dot(...data(u),gold,4));
       path(steps(120,u=>[data(u)[0],mix(data(u)[1],91-57*u,p)]),mint,3);
-    } else if(key==='qcda') {
-      for(const j of [-1,1]) {
-        const c=j===1?gold:mint;
-        cloud(63+j*19,63+j*22,-.4,27,15,c,16);
-        cloud(177-j*14,63+j*22,.4,27,15,p>.45?c:'#a3b4d0',16);
-      }
-      path([[19,83],[106,43]],white);
-      path([[137,83-40*p],[220,43+40*p]],white);
     } else if(key==='qjda') {
       for(const sign of [-1,1]) {
         const x=120+sign*46;
         cloud(x,48,.1,31,18,sign===1?gold:mint);
         cloud(x+sign*22*(1-p),96-p*48,.1,30,18,sign===1?red:blue);
+        oval(x,48,34,21,.1,sign===1?gold:mint);
       }
-    } else {
-      for(const j of [-1,1]) {
-        const c=j===1?gold:mint;
-        path([[120+j*88,22],[120,65],[120+j*88,108]],c+'60');
-        cloud(120+j*66*(1-p),65,j*(1-p),39,23,c,34);
-      }
-      oval(120,65,48,31,0,thin);
     }
   }
-  function manifold(key,t,p) {
+  function manifold(t,p) {
     const project=(u,v)=>{
-      const a=1+u*10, r=12+37*u;
-      const x=key==='qlle'?r*cos(a):u*149-75;
-      const y=key==='qlle'?r*sin(a):28*sin(7*u+v);
+      const x=u*149-75, y=28*sin(7*u+v);
       return [120+mix(x,u*154-77,p)+21*v,65+mix(y+v*15,v*38,p)];
     };
     for(let i=-4;i<=4;i++) path(steps(72,u=>project(u,i/4)),thin,1.2);
@@ -194,34 +222,12 @@
       path([project(i/24,-1),project(i/24,1)],c,1.3);
       for(const v of [-1,0,1]) dot(...project(i/24,v),c,2.4);
     }
-    dot(...project((t*.2)%1,0),gold,5,true);
-  }
-  function segmentation(key,p) {
-    const x=16+208*p;
-    if(key==='genn') {
-      for(let i=0;i<30;i++) for(let j=0;j<15;j++) {
-        const river= Math.abs(i-15-4*sin(j*.44))<2;
-        const road= Math.abs(i*.33+3-j)<1;
-        const block= (i>>2)+(j>>2)*3;
-        const base=river?'#376790':road?'#c1b8ac':['#44716a','#6e9067','#a0a569','#596473'][block%4];
-        const mask=river?blue:road?gold:block%4===3?red:mint;
-        rect(i*8,6+j*8,8,8,i*8<x?mask:base);
-        rect(i*8,6+j*8,8,8,i*8<x?'#09264326':'rgba(10,20,30,'+(.17+.15*cos(i*j*8))+')');
-      }
-    } else {
-      for(const [cx,c] of [[63,blue],[177,mint]]) {
-        oval(cx,64,47,50,0,thin,'#cbdeec35');
-        for (const j of [-1,1]) {
-          oval(cx+j*19,62,17,34,j*.17,thin,ink);
-          const shape=steps(40,u=>[cx+j*(19+14*cos(u*tau)+4*sin(u*2*tau)),62+30*sin(u*tau)]);
-          path(shape,c,1.7,c+(cx<x?'99':'22'));
-        }
-        label(cx,112,cx===63?'CNN':'ViT',white,13);
-      }
-      path([[104,52],[134,52],[129,47]],gold);
-      path([[136,77],[106,77],[111,82]],gold);
+    const u=(t*.2)%1;
+    for(const v of [-.42,.42]) {
+      path([project(u,0),project(u,v)],gold);
+      dot(...project(u,v),gold,3);
     }
-    rect(x-4,10,8,110,'#ffffff36'); rect(x-1,10,2,110,white);
+    dot(...project((t*.2)%1,0),gold,5,true);
   }
   function capacitor(t,p) {
     for(const j of [-1,1]) {
@@ -239,66 +245,49 @@
       }
     }
   }
-  function waves(key,t) {
+  function waves(t) {
     function guide(points) {path(points,blue+'77',36);path(points,ink,32);}
     const wave=(x,y,w,h,a,c,phase=0)=>path(steps(100,u=>
       [x+w*u,y+h*u].map((n,i)=>n+(i?(w?1:0):(w?0:1))*a*sin(4*PI*u-5*t+phase))),c,2.6);
-    if(key==='tjunction'||key==='pat-omt') {
-      guide([[26,39],[120,39],[214,39]]); guide([[120,39],[120,113]]);
-      wave(120,114,0,-75,9,mint);
-      wave(120,39,-91,0,10,mint);
-      if(key==='tjunction') {
-        wave(120,39,91,0,10,mint,PI);
-        label(58,90,'0°'); label(181,90,'180°');
-      } else {
-        wave(120,39,91,0,10,gold);
-        for(let j=0;j<7;j++) dot(120,114-((j*11+t*24)%75),gold,3);
-        label(58,90,'H',mint); label(181,90,'V',gold);
-      }
-    } else {
-      guide([[20,66],[220,66]]);
-      if(key==='pat-filter') {
-        for(let i=0;i<3;i++) {
-          const x=74+46*i;
-          rect(x-19,25,38,82,'#365377');
-          rect(x-16,29,32,74,ink);
-          oval(x,66,12,19+13*cos(t*5-i),0,blue,blue+'55');
-        }
-        wave(8,66,46,0,13,red);
-        wave(8,66,224,0,6,mint);
-      } else {
-        for(const j of [-1,1]) {
-          const edge=u=>[18+204*u,66+j*(13+24*Math.abs(cos(u*PI)))];
-          path(steps(50,edge),blue,6);
-          path(steps(50,u=>[18+204*u,66+j*(10+23*Math.abs(cos(u*PI)))*sin(9*u-t*4)]),j<0?mint:gold);
-        }
-        dot(18+204*(t*.32%1),66,white,4,true);
-      }
-    }
+    guide([[26,39],[120,39],[214,39]]); guide([[120,39],[120,113]]);
+    wave(120,114,0,-75,9,mint);
+    wave(120,39,-91,0,10,mint);
+    wave(120,39,91,0,10,mint,PI);
+    label(58,90,'0°'); label(181,90,'180°');
+    for(const side of [-1,1]) dot(120+side*91*(t%1),39-side*10*sin(4*PI*(t%1)-5*t),gold,3.6,true);
   }
-  function illustrate(key,t) {
-    const p=(1-cos(t*1.3))/2;
-    background(['variance','gates','qsa','manifold','qksa'].includes(key)?'#392e61':'#164256');
+  const clips={
+    upshot:'https://xh-xihe.github.io/upshot/Upshot_files/videos/sf3_strike_R016.mp4',
+    msiu:'msiu-scene.mp4',
+    speech:'talking-scene.mp4'
+  };
+  const topics={
+    qjda:['Domain shift','Joint alignment'],
+    qksa:['Input space','Kernel projection'],
+    qlr:['Overfitting','Regularized fit'],
+    manifold:['Curved manifold','Local embedding'],
+    carbon:['Mobile ions','Charge storage'],
+    tjunction:['Input wave','Opposite phases']
+  };
+  function illustrate(key,t,item) {
+    if(tours[key]) return diagram(key,item.source,t);
+    const phase=(t/3)%2, p=(1-cos(phase*PI))/2;
+    if(key==='genn') {
+      ctx.drawImage(item.source,0,0,240,150);
+      const x=240*p;
+      if(x>0) ctx.drawImage(item.mask,0,0,2*x,300,0,0,x,150);
+      rect(x-1,0,2,150,white);
+      return;
+    }
+    background(['manifold','qksa','carbon'].includes(key)?'#392e61':'#164256');
     switch(key) {
-      case 'msiu': case 'speech': conversation(t,key==='speech'); break;
-      case 'qcode-agents': case 'variance': case 'gates': case 'metrology': case 'fusion':
-        quantum(key,t,p); break;
-      case 'citnet': case 'genn': segmentation(key,p); break;
-      case 'manifold': case 'qlle': manifold(key,t,p); break;
+      case 'manifold': manifold(t,p); break;
       case 'carbon': capacitor(t,p); break;
-      case 'tjunction': case 'pat-omt': case 'pat-filter': case 'pat-ridge': waves(key,t); break;
+      case 'tjunction': waves(t); break;
       default: domains(key,p);
     }
-  }
-
-  // Preserve the original project pixels, cropping the two detail panels
-  // from the five-column comparison so the trajectory is visible at 180px.
-  function demo(video) {
-    rect(0,0,240,150,'#131b2b');
-    for(const [x,sx,name] of [[5,125,'Game'],[122,1573,'Upshot']]) {
-      label(x+56,16,name,white,14);
-      ctx.drawImage(video,sx,391,222,222,x,20,112,112);
-    }
+    const stage=Math.floor((phase+.5)%2);
+    caption(topics[key][stage],stage,2,(phase+.5)%1);
   }
 
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -311,26 +300,23 @@
     active.delete(fig);
     fig.classList.remove('live');
     item.layer.remove();
-    if(item.media) {
-      item.media.onerror=item.media.onload=null;
-      if(item.media.pause) item.media.pause();
-      item.media.removeAttribute('src');
+    if(item.layer instanceof HTMLVideoElement) {
+      item.layer.pause();
+      item.layer.removeAttribute('src');
+      item.layer.load();
     }
     if(!active.size) {cancelAnimationFrame(frame);frame=0;}
   }
   function tick(now) {
     frame=0;
     let running=false;
-    for (const [fig,item] of active) {
-      if(!item.ctx || (item.media && !item.ready)) continue;
+    for(const [fig,item] of active) {
+      if(!item.ready) continue;
       running=true;
       if(now-last<48) continue;
       ctx=item.ctx;
       try {
-        if(item.media) {
-          if(item.media.readyState<2 || item.media.paused) continue;
-          demo(item.media);
-        } else illustrate(fig.dataset.preview,now*.001);
+        illustrate(fig.dataset.preview,(now-item.start)/1000,item);
         fig.classList.add('live');
       } catch (_) {stop(fig);}
     }
@@ -339,22 +325,35 @@
   }
   function start(fig) {
     if(!enabled || document.hidden || active.has(fig)) return;
-    const key=fig.dataset.preview;
-    const gif=key==='finite', video=key==='upshot';
-    fig.dataset.en=gif?'Project GIF':video?'Project video':'Illustration';
-    fig.dataset.zh=gif?'项目动图':video?'项目视频':'概念示意';
-    const layer=gif?new Image():document.createElement('canvas');
+    const key=fig.dataset.preview, gif=key==='finite', video=clips[key];
+    let badge=['Illustration','概念示意'];
+    if(gif) badge=['Project GIF','项目动图'];
+    if(video) badge=key==='upshot'?['SF III · Game','街霸 III · 游戏画面']:['Stock footage','实拍示例'];
+    if(tours[key]) badge=[key.startsWith('pat-')?'Patent':'Figure',key.startsWith('pat-')?'专利图':'论文图'];
+    if(key==='genn') badge=['NASA · Illustration','NASA · 概念示意'];
+    [fig.dataset.en,fig.dataset.zh]=badge;
+    const layer=document.createElement(gif?'img':video?'video':'canvas');
     const item={layer};
     active.set(fig,item);
-    const fail=()=>{if(active.get(fig)===item) stop(fig);};
+    const current=()=>active.get(fig)===item;
+    const fail=()=>{if(current()) stop(fig);};
+    const reveal=()=>{if(current()) fig.classList.add('live');};
     layer.className='motion-layer';
     layer.setAttribute('aria-hidden','true');
     fig.append(layer);
     if(gif) {
-      item.media=layer;
-      layer.onload=()=>fig.classList.add('live');
+      layer.onload=reveal;
       layer.onerror=fail;
       layer.alt=''; layer.src='gates.gif';
+      return;
+    }
+    if(video) {
+      layer.muted=true; layer.loop=true; layer.playsInline=true;
+      layer.disablePictureInPicture=true;
+      layer.onerror=fail;
+      layer.src=video;
+      if(key==='upshot') layer.playbackRate=1.5;
+      layer.play().then(reveal).catch(fail);
       return;
     }
     layer.width=720; layer.height=450;
@@ -362,21 +361,19 @@
     if(!item.ctx) return fail();
     item.ctx.scale(3,3);
     item.ctx.lineCap=item.ctx.lineJoin='round';
-    if(video) {
-      const clip=item.media=document.createElement('video');
-      clip.muted=true; clip.loop=true; clip.playsInline=true;
-      clip.onerror=fail; clip.src='upshot-demo.mp4'; clip.playbackRate=.75;
-      // Keep the figure visible until playback really begins. Blocked
-      // autoplay should never display a blank frame or spin a render loop.
-      clip.play().then(()=>{
-        if(active.get(fig)===item) {
-          item.ready=true;
-          if(!frame) frame=requestAnimationFrame(tick);
-        }
-      }).catch(fail);
-      return;
-    }
-    if(!frame) frame=requestAnimationFrame(tick);
+    const draw=()=>{
+      if(!current()) return;
+      if(key==='genn') item.mask=landscape(item.source);
+      item.start=performance.now();
+      item.ready=true;
+      if(!frame) frame=requestAnimationFrame(tick);
+    };
+    if(tours[key] || key==='genn') {
+      item.source=new Image();
+      item.source.onload=draw;
+      item.source.onerror=fail;
+      item.source.src=key==='genn'?'river.jpg':fig.querySelector('img').src;
+    } else draw();
   }
   function refresh() {
     enabled=choice?choice==='on':!reduced.matches;

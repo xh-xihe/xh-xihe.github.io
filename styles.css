@@ -319,10 +319,26 @@ mark{background:#ffe193;color:#122034}
   .previews-on .pub-fig[data-preview]>*{position:absolute;inset:0;height:100%;width:100%;max-height:none}
   .pub-fig.live{border:none;background:#101d34}
   .pub-fig.live .motion-layer{display:block;object-fit:cover;object-position:right center}
-  .pub-fig.live::after{content:attr(data-en);position:absolute;left:6px;bottom:5px;font:550 clamp(10px,.76vw,12px)/1.4 var(--sans);color:#fff;background:#091227d9;padding:1px 5px;border-radius:4px;pointer-events:none}
-  html[lang=zh] .pub-fig.live::after{content:attr(data-zh)}
+  .pub-fig:is(.live,[data-preview=msiu],[data-preview=speech])::after{content:attr(data-en);position:absolute;left:6px;bottom:5px;font:550 clamp(10px,.76vw,12px)/1.4 var(--sans);color:#fff;background:#091227d9;padding:1px 5px;border-radius:4px;pointer-events:none}
+  html[lang=zh] .pub-fig:is(.live,[data-preview=msiu],[data-preview=speech])::after{content:attr(data-zh)}
 }
 @media(max-width:670px){
   .previews-on .pub-fig[data-preview]{max-width:340px;margin-inline:auto}
 }
 @media print{#motion,#preview-note{display:none}}
+
+/* In the original five-panel demo, the Game viewport is 368 × 212 at (16,122). */
+@media screen{
+  .pub-fig:is([data-preview=upshot],[data-preview=msiu],[data-preview=speech]){position:relative;aspect-ratio:8/5;width:100%;min-height:0;max-width:340px;margin-inline:auto}
+  .pub-fig[data-preview=upshot]{background:#101d34}
+  .pub-fig:is([data-preview=msiu],[data-preview=speech]) img{max-height:none}
+}
+.pub-fig[data-preview=upshot] > :is(img,video)[src]{
+  position:absolute;max-height:none;
+  width:521.74%;height:186.96%;left:-4.35%;top:-49.13%;max-width:none;object-fit:fill;
+  clip-path:inset(28.37% 0 22.33% 0)
+}
+.pub-fig .motion-layer{pointer-events:none}
+.pub-fig:not(.live) video.motion-layer{display:block;opacity:0}
+.pub-fig.live:has(canvas):not([data-preview=genn])::after{top:4px;bottom:auto;left:4px;font-size:10px;background:#132b46c4}
+.pub-fig.live[data-preview]:has(canvas){outline:1px solid var(--line);outline-offset:-1px}
