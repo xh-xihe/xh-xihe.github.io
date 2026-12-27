@@ -75,8 +75,8 @@ html[lang=zh] h2{font-size:clamp(25px,2.5vw,30px)}
 .portrait-wrap{position:relative;display:block;width:clamp(136px,11vw,162px);margin:0 auto;border-radius:50%;outline-offset:5px}
 .portrait{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;border-radius:inherit;outline-offset:5px;background:#102237}
 .portrait img{display:block;position:absolute;height:auto;pointer-events:none}
-/* Frame the original photo around the glasses, keeping the full image for the link. */
-.portrait .campus{width:332.78%;max-width:none;left:-121.53%;top:-58.33%;filter:brightness(1.11) saturate(.9)}
+/* Keep the backpack and campus in frame, with the eyes near the upper third. */
+.portrait .campus{width:140%;max-width:none;left:-21%;top:-7%}
 /* Keep the horizon and both faces inside the circular viewport. */
 .portrait .beach{inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:0;transition:opacity .3s ease}
 .portrait:is(:focus-visible,.peek) .beach{opacity:1}
