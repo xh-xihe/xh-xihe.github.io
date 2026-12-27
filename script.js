@@ -76,6 +76,10 @@
     $('#menu-toggle').setAttribute('aria-label', t('Navigation','导航菜单'));
     $('.rail-nav').setAttribute('aria-label',t('Sections','页面章节'));
     $('.filters').setAttribute('aria-label', t('Filter publications by type','按类型筛选论文'));
+    $('#pub-topic').setAttribute('aria-label',t('Filter publications by research topic','按研究方向筛选论文'));
+    $$('#pub-topic option').forEach(function (option) {
+      option.textContent = option.dataset[lang()];
+    });
     $('#pub-search').placeholder=t('Search papers…','搜索论文…');
     $('#pub-search').setAttribute('aria-label', t('Search publications','搜索论文'));
   }
@@ -144,7 +148,7 @@
 
     function update() {
       queued = false;
-      var line = Math.max(100,window.innerHeight * 0.24);   // the reading line
+      var line = Math.max(100,Math.min(175,window.innerHeight * 0.24));   // the reading line
       var id = sections[0].id;
 
       // the last section whose top has passed the reading line wins
@@ -189,7 +193,8 @@
   var countEl  = $('#pub-count');
   var filterBtns = $$('.filters button');
 
-  var state = { type: 'all', q: '' };
+  var topicEl = $('#pub-topic'), clearFilters = $('#clear-filters');
+  var state = { type: 'all', q: '', topic: 'all' };
   var shownCount = pubItems.length;
   var expanded = false, limit = 6, expand = $('#expand-pubs');
   expand.addEventListener('click',function(){
@@ -197,12 +202,20 @@
     var firstNew = $('.pub-title a',pubItems[limit]);
     if(firstNew) firstNew.focus({preventScroll:true});
   });
-  $('#see-all').addEventListener('click',function(){
-    expanded=true;
-    searchEl.value='';
-    state={type:'all',q:''};
+  topicEl.addEventListener('change',function(){
+    state.topic = topicEl.value;
+    if (state.topic === 'all') expanded = true;
+    apply();
+  });
+  clearFilters.addEventListener('click',function(){
+    clearTimeout(debounce);
+    expanded = true;
+    topicEl.value = 'all';
+    searchEl.value = '';
+    state = {type:'all',q:'',topic:'all'};
     filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.filter==='all')); });
     apply(false);
+    topicEl.focus({preventScroll:true});
   });
   var restoring = false;   // true while re-applying state read back out of the URL
 
@@ -275,13 +288,15 @@
   function apply(animate) {
     function render() {
       var q = state.q.trim().toLowerCase();
-      var preview = !expanded && !q && state.type==='all' && pubItems.length>limit;
+      var unfiltered = !q && state.type==='all' && state.topic==='all';
+      clearFilters.hidden = unfiltered;
+      var preview = !expanded && unfiltered && pubItems.length>limit;
       expand.hidden = !preview;
       shownCount = 0;
       pubItems.forEach(function (li) {
         var okType = state.type === 'all' || li.dataset.type === state.type;
         var okQ    = !q || li._hay.indexOf(q) !== -1;
-        var show   = okType && okQ;
+        var show   = okType && okQ && (state.topic === 'all' || li.dataset.topic === state.topic);
         li.hidden = !show;
         li.classList.toggle('truncated',preview && shownCount >= limit);
         if (show) shownCount++;
@@ -298,6 +313,7 @@
     if (restoring) return;   // never rewrite the history entry we just read
     if (!window.history || !history.replaceState) return;
     var p = new URLSearchParams();
+    if (state.topic !== 'all') p.set('topic', state.topic);
     if (state.type !== 'all') p.set('type', state.type);
     if (state.q.trim())       p.set('q', state.q.trim());
     var qs = p.toString();
@@ -344,6 +360,9 @@
     var ty = p.get('type') || 'all';
     var q  = p.get('q') || '';
     if (!filterBtns.some(function (b) { return b.dataset.filter === ty; })) ty = 'all';
+    topicEl.value = p.get('topic') || 'all';
+    if (!topicEl.value) topicEl.value = 'all';
+    state.topic = topicEl.value;
     state.type = ty;
     filterBtns.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.filter === ty)); });
     state.q = q;
@@ -510,149 +529,4 @@
   var y = String(new Date().getFullYear());
   $$('.yr-now').forEach(function (el) { el.textContent = y; });
 
-})();
-
-/* The three paper illustrations use static parametric drawings.
-   Draw once at the canvas resolution. No frame loop or external assets. */
-(function illustrations() {
-  'use strict';
-  const {PI, sin, cos, exp, hypot} = Math;
-  const tau = 2 * PI;
-  let g, seed = 137;
-  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  function surface(id, width) {
-    const el = document.getElementById(id);
-    g = el.getContext('2d');
-    g.scale(el.width / width, el.width / width);
-  }
-  function ramp(gradient, stops) {
-    stops.forEach((c,i) => gradient.addColorStop(i / (stops.length - 1),c));
-    return gradient;
-  }
-  function disk(x,y,r,fill) {
-    g.fillStyle = fill;
-    g.beginPath(); g.arc(x,y,r,0,tau); g.fill();
-  }
-  function glow(x,y,r,color) {
-    disk(x,y,r,ramp(g.createRadialGradient(x,y,0,x,y,r),[color,color.slice(0,7)+'00']));
-  }
-  function stroke(points,color,width,close=false) {
-    g.strokeStyle = color; g.lineWidth = width;
-    g.beginPath(); points.forEach(([x,y]) => g.lineTo(x,y));
-    if (close) g.closePath();
-    g.stroke();
-  }
-  function background(colors) {
-    g.fillStyle = ramp(g.createLinearGradient(0,0,360,170),colors);
-    g.fillRect(0,0,360,170);
-  }
-  function dust(n) {
-    for(let i=0;i<n;i++) disk(rnd()*360,rnd()*170,.12+rnd()**5*.7,'rgba(235,247,255,'+(rnd()*.55)+')');
-  }
-  function lattice() {
-    surface('lattice',360);
-    background(['#031435','#0b3274','#041239']);
-    glow(154,66,180,'#006dffd0');
-    const pt=(i,j)=>[180+37*i-28*j,86+12*i+21*j-3*sin(j+i)];
-    g.globalCompositeOperation='lighter';
-    for(let i=-8;i<=8;i++) for(let j=-8;j<=8;j++) {
-      const [x,y]=pt(i,j), r=hypot(i,j);
-      if(x<-60||x>420||y<-40||y>210) continue;
-      g.globalAlpha=.8*exp(-r*r/36);
-      g.beginPath();g.moveTo(x,y);g.lineTo(...pt(i+1,j));g.lineTo(...pt(i+1,j+1));g.lineTo(...pt(i,j+1));g.closePath();
-      g.fillStyle=(i+j)%2?'#2865ce25':'#5fc7ef08';g.fill();
-      g.strokeStyle='#3999ff85';g.lineWidth=.52;g.stroke();
-      const z=24+2*cos(i*j);
-      stroke([[x,y],[x,y-z]],'#4a9bff88',.65);
-      for(const [p,q] of [[i+1,j],[i,j+1]]){
-        let [u,v]=pt(p,q);v-=24+2*cos(p*q);
-        stroke([[x,y-z],[u,v]],'#49d4ff86',.8);
-      }
-    }
-    for(let j=-7;j<=7;j++) for(let i=-7;i<=7;i++){
-      const [x,y]=pt(i,j), r=hypot(i,j);
-      const z=y-24-2*cos(i*j);
-      if(x<-24||x>384||y<-10||y>215) continue;
-      g.globalAlpha=Math.max(.14,1-r*.136);
-      glow(x,y,14,'#0286ff67');
-      disk(x,y,1.5,'#8bdffe');
-      if(i===0&&j===1) continue;
-      glow(x,z,14,'#107efde0');glow(x,z,7,'#258affaa');
-      disk(x,z,2.6+rnd()*1.3,'#64deff');
-      disk(x-.7,z-.8,1.6,'#fff9fb');
-    }
-    g.globalAlpha=1;
-    const [x,y]=pt(0,1), z=y-26;
-    for(let i=1;i<=4;i++){
-      g.beginPath();g.ellipse(x,z,12*i,6*i,-.14,0,tau);g.strokeStyle='#ffa568a8';g.lineWidth=.9/i+.25;g.stroke();
-    }
-    glow(x,z,46,'#ff782d80');glow(x,z,22,'#ff9d38ff');
-    g.globalCompositeOperation='source-over';
-    disk(x,z,8,ramp(g.createRadialGradient(x-2,z-3,0,x,z,8),['#fffef2','#ffe399','#ff8735']));
-    dust(260);
-  }
-  function pong(){
-    surface('pong',360);
-    background(['#03262f','#005052','#022634']);
-    glow(248,52,138,'#00ceb245');
-    for(let x=0;x<=360;x+=12) stroke([[x,0],[x,170]],'#4dfad116',.5);
-    for(let y=1;y<=170;y+=12) stroke([[0,y],[360,y]],'#4dfad116',.5);
-    g.setLineDash([4,5]);stroke([[180,0],[180,170]],'#adfff6a0',1.4);g.setLineDash([]);
-    for(let y of [17,153]) stroke([[0,y],[360,y]],'#a6ffed66',1);
-    for(let [x,y] of [[40,108],[320,53]]){
-      glow(x,y,50,'#1dffdd44');
-      g.shadowColor='#39ffd4';g.shadowBlur=26;
-      stroke([[x,y-23],[x,y+23]],'#87fff1',7);
-      g.shadowBlur=0;
-      stroke([[x-2,y-23],[x-2,y+23]],'#edfffc',1.5);
-    }
-    const path = [[44,108],[166,24],[316,125]];
-    for(let j=0;j<15;j++){
-      const pts=[[44,108],[166,24],[316,125+(j-7)*4]];
-      stroke(pts,'#90fff428',.75);
-    }
-    g.setLineDash([3,4]);stroke(path,'#c3ffefbb',1.2);g.setLineDash([]);
-    const dot=t=>[44+191*t,24+Math.abs(122-191*t)*.683];
-    for(let k=0;k<12;k++){
-      const [x,y]=dot(k/12);
-      g.globalAlpha=.14+.45*k/12;
-      disk(x,y,2.5+k*.33,'#a0ffe5');
-    }
-    g.globalAlpha=1;
-    const [x,y]=dot(1);
-    glow(x,y,38,'#ffe6815c');glow(x,y,20,'#ffd455c9');
-    disk(x,y,8,'#fff3a3');disk(x-2,y-2,5,'#fffde1');
-    for(let j=0;j<95;j++){
-      const t=.58+rnd()*.42;
-      const [u,v]=dot(t);
-      disk(u,v+(rnd()-.5)*32*(1.1-t),rnd(), '#faffc78f');
-    }
-    dust(110);
-  }
-  function symmetry(){
-    surface('symmetry',360);
-    background(['#160c36','#41208b','#180e46']);
-    glow(220,65,150,'#983dfc88');dust(490);
-    g.translate(180,85);g.rotate(-.32);
-    const ink=ramp(g.createLinearGradient(-116,-65,106,65),['#73c8ff','#bdb3ff','#e29cff','#ffbaa1']);
-    g.globalCompositeOperation='lighter';
-    for(let i=0;i<84;i++){
-      const u=i*tau/84, pts=[];
-      for(let j=0;j<260;j++){
-        const t=tau*j/260, phase=5*t+u;
-        const r=90+25*cos(phase)+9*cos(5*t);
-        pts.push([r*cos(t),.59*r*sin(t)+30*sin(phase)]);
-      }
-      g.globalAlpha=.14+.32*(.5+.5*cos(u));stroke(pts,ink,.6,true);
-    }
-    g.globalAlpha=.7;
-    for(let k=0;k<5;k++){
-      const t=k*tau/5;let x=123*cos(t),y=73*sin(t);
-      glow(x,y,13,'#ff83ffa2');disk(x,y,2.8,'#ffedff');
-      stroke([[0,0],[x,y]],'#edacff56',.55);
-    }
-    g.globalAlpha=1;
-  }
-  if(!document.getElementById('lattice').getContext('2d'))return;
-  lattice(); pong(); symmetry();
 })();

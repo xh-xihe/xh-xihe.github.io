@@ -33,7 +33,7 @@ assets/
 Copy any `<li class="pub">` block in `index.html` and edit it. The anatomy:
 
 ```html
-<li class="pub" data-type="preprint" data-year="2026">
+<li class="pub" data-type="preprint" data-year="2026" data-topic="learning">
   <!--          ^ preprint | journal | conference | patent — drives the filter chips
                                     ^ used only by the BibTeX export; the visible
                                       year is typed into .pub-venue below, so keep
@@ -69,11 +69,10 @@ while it loads.
 
 ## Design notes
 
-- Edit the English and Chinese text together in `index.html`. The profile
-  and selected research section link directly to the CV and publications.
-- The three research illustrations are drawn once
-  in `script.js`. When changing a featured project, update its link, venue,
-  year, description and illustration together.
+- Edit the English and Chinese text together in `index.html`. Each research
+  interest links to the full bibliography filtered by topic.
+- Set `data-topic` on each publication to match a value in `#pub-topic`.
+  Use `learning`, `codes`, `measurement`, `vision` or `other`.
 - The publication list previews the first six entries in document order.
   Search and category filters always cover the entire list. The full list
   is also available with JavaScript disabled.
