@@ -11,7 +11,8 @@ index.html      all content + the paper-teaser SVG sprite
 styles.css      design tokens and every rule
 script.js       theme, language, publication filter/search, BibTeX export
 portrait.jpg    watercolor portrait linked to assets/profile.jpg
-portrait-playful.jpg   cartoon variant for hover and keyboard focus
+portrait-cat.jpg   cartoon variant for hover, keyboard focus and touch
+previews.js     lazy paper animations with a static figure toggle
 cv.pdf          the published CV
                 (cv.tex is the source and is deliberately NOT published —
                  its LaTeX comments would be world-readable; keep it local
@@ -54,6 +55,20 @@ Copy any `<li class="pub">` block in `index.html` and edit it. The anatomy:
 
 The **BibTeX** button is added by `script.js` from this markup — you do not
 write it. Keep the class names and it will keep working.
+
+### Paper previews
+
+The `data-preview` key on each figure selects a scene in `previews.js`.
+The static thumbnail stays in the markup for reduced motion, disabled
+scripts, and the **Static figures** button. New papers can omit the key.
+
+- [Upshot project](https://xh-xihe.github.io/upshot/#pong) supplies
+  [the muted clip](https://xh-xihe.github.io/upshot/Upshot_files/videos/pong_return_s0.mp4)
+  saved as `upshot-demo.mp4`. The thumbnail shows the Game and Upshot detail panels.
+- [SSLP Classification](https://github.com/xh-xihe/sslp-classification/blob/main/docs/assets/banner.gif)
+  supplies the project banner saved as `gates.gif`. The thumbnail frames its right side.
+- The other animations are original conceptual illustrations. Their synthetic
+  data and diagrams explain the ideas without reporting experimental results.
 
 ### Paper figures
 

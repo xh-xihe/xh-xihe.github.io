@@ -17,6 +17,13 @@
   var $  = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  var paw = $('#surprise');
+  paw.hidden = false;
+  paw.addEventListener('click', function () {
+    var pinned = paw.parentNode.classList.toggle('pinned');
+    paw.setAttribute('aria-pressed', String(pinned));
+  });
+
   var toastEl = $('#toast');
   var toastTimer;
   function toast(msg) {
@@ -496,7 +503,7 @@
       }
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = 'BibTeX';
+      btn.innerHTML = '<svg aria-hidden="true" class="ico resource"><use href="#i-copy"/></svg>BibTeX';
       btn.setAttribute('aria-label', 'Copy BibTeX citation');
       btn.addEventListener('click', function () {
         navigator.clipboard.writeText(build(li)).then(

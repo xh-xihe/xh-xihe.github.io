@@ -28,7 +28,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-400-latin.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-400-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 
 <script type="application/ld+json">
 {
@@ -103,11 +103,14 @@
   </div>
 </header>
 <aside class="profile" aria-labelledby="name">
+  <div class="portrait-wrap">
   <a href="assets/profile.jpg" target="_blank" rel="noopener" class="portrait">
     <img src="portrait.jpg" width="640" height="640" fetchpriority="high" alt="Xi He">
-    <img class="playful" src="portrait-playful.jpg" width="640" height="640" alt="" fetchpriority="low">
+    <img class="playful" src="portrait-cat.jpg" width="640" height="640" alt="" fetchpriority="low">
     <span class="vh en">Open original photo</span><span class="vh zh">查看原始照片</span>
   </a>
+  <button type="button" hidden id="surprise" aria-pressed="false"><svg aria-hidden="true" class="ico paw paw-icon"><use href="#i-paw"/></svg><span class="en vh">Show cartoon portrait</span><span class="zh vh">切换卡通头像</span></button>
+  </div>
   <div class="identity">
           <h1 id="name">Xi He</h1>
           <p class="role"><span class="en">Research Associate</span><span class="zh">助理研究员</span></p>
@@ -125,35 +128,35 @@
 <div class="content">
 <main id="main">
   <section id="about">
-    <h2><span class="en">About me</span><span class="zh">个人简介</span></h2>
+    <h2><svg aria-hidden="true" class="ico heading-icon person-icon"><use href="#i-person"/></svg><span class="en">About me</span><span class="zh">个人简介</span></h2>
     <p class="intro"><span class="en">I design quantum algorithms for machine learning and use AI to discover and verify quantum error-correcting codes. I also study how video models learn the consequences of actions.</span><span class="zh">我研究面向机器学习的量子算法，用人工智能发现并验证量子纠错码，也探索视频模型如何学习动作与结果之间的关系。</span></p>
-    <p class="bio"><span class="en">I work at <strong>UT Dallas</strong> with Prof. <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Bei Zeng</a>. I was a postdoctoral fellow with Prof. Renbao Liu at the Chinese University of Hong Kong (2022–2025). I earned my Ph.D. in physics at UESTC in 2021, advised by Prof. Xiaoting Wang.</span>
-        <span class="zh">我在德克萨斯大学达拉斯分校与 <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">曾蓓</a>教授合作。此前于 2022–2025 年在香港中文大学物理系从事博士后研究，合作导师为刘仁保教授；2021 年在电子科技大学获物理学博士学位，导师为王晓霆教授。</span></p>
+    <p class="bio"><span class="en">I work at <strong><img src="assets/logos/utd.png" alt="" width="17" height="17" class="org-logo">UT Dallas</strong> with Prof. <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Bei Zeng</a>. I was a postdoctoral fellow with Prof. Renbao Liu at <img src="assets/logos/cuhk.png" alt="" width="17" height="17" class="org-logo">the Chinese University of Hong Kong (2022–2025). I earned my Ph.D. in physics at <img src="assets/logos/uestc.png" alt="" width="17" height="17" class="org-logo">UESTC in 2021, advised by Prof. Xiaoting Wang.</span>
+        <span class="zh">我在<img src="assets/logos/utd.png" alt="" width="17" height="17" class="org-logo">德克萨斯大学达拉斯分校与 <a href="https://scholar.google.com/citations?user=oLtM1IYAAAAJ&amp;hl=en" target="_blank" rel="noopener">曾蓓</a>教授合作。此前于 2022–2025 年在<img src="assets/logos/cuhk.png" alt="" width="17" height="17" class="org-logo">香港中文大学物理系从事博士后研究，合作导师为刘仁保教授；2021 年在<img src="assets/logos/uestc.png" alt="" width="17" height="17" class="org-logo">电子科技大学获物理学博士学位，导师为王晓霆教授。</span></p>
   </section>
 
   <section id="research" class="sec">
     <div class="context">
       <div class="directions">
-        <h2><span class="en">Research interests</span><span class="zh">研究方向</span></h2>
-        <a href="?topic=learning#publications" class="topic-link">
+        <h2><svg aria-hidden="true" class="ico heading-icon flask-icon"><use href="#i-flask"/></svg><span class="en">Research interests</span><span class="zh">研究方向</span></h2>
+        <a href="?topic=learning#publications" class="topic-link"><svg aria-hidden="true" class="ico topic-icon learning-icon"><use href="#i-learning"/></svg>
           <strong><span class="en">Quantum machine learning</span><span class="zh">量子机器学习</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></strong>
           <span class="en">I study when quantum algorithms can improve learning and how they transfer knowledge across datasets.</span><span class="zh">研究量子算法何时能提升学习效率，以及如何在数据集之间迁移知识。</span>
         </a>
-        <a href="?topic=codes#publications" class="topic-link">
+        <a href="?topic=codes#publications" class="topic-link"><svg aria-hidden="true" class="ico topic-icon codes-icon"><use href="#i-codes"/></svg>
           <strong><span class="en">AI for quantum error correction</span><span class="zh">人工智能与量子纠错</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></strong>
           <span class="en">I use AI agents to discover quantum codes and Lean to verify them.</span><span class="zh">用智能体发现量子纠错码，再用 Lean 验证其性质。</span>
         </a>
-        <a href="?topic=measurement#publications" class="topic-link">
+        <a href="?topic=measurement#publications" class="topic-link"><svg aria-hidden="true" class="ico topic-icon measurement-icon"><use href="#i-measurement"/></svg>
           <strong><span class="en">Quantum measurement</span><span class="zh">量子测量</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></strong>
           <span class="en">I study precision limits and how neural networks learn from quantum measurements.</span><span class="zh">研究量子测量的精度极限，以及神经网络如何从测量数据中学习。</span>
         </a>
-        <a href="?topic=vision#publications" class="topic-link">
+        <a href="?topic=vision#publications" class="topic-link"><svg aria-hidden="true" class="ico topic-icon vision-icon"><use href="#i-vision"/></svg>
           <strong><span class="en">Computer vision and world models</span><span class="zh">计算机视觉与世界模型</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></strong>
           <span class="en">Can a model tell who is speaking to whom or predict what a player’s next move will do?</span><span class="zh">模型能否判断谁在和谁说话，或预测玩家下一步操作的结果？</span>
         </a>
       </div>
       <div class="news-column" id="news">
-        <h2><span class="en">Recent news</span><span class="zh">近期动态</span></h2>
+        <h2><svg aria-hidden="true" class="ico heading-icon news-icon"><use href="#i-news"/></svg><span class="en">Recent news</span><span class="zh">近期动态</span></h2>
         <ol class="news"><li>
         <time datetime="2026-12"><span class="en">Dec 2026</span><span class="zh">2026 年 12 月</span></time>
 
@@ -217,12 +220,19 @@
   </section>
 
   <section id="publications" class="sec">
-    <h2 class="sec-h"><span class="en">Publications</span><span class="zh">论文</span></h2>
+    <div class="papers-head">
+    <h2 class="sec-h"><svg aria-hidden="true" class="ico heading-icon papers-icon"><use href="#i-papers"/></svg><span class="en">Publications</span><span class="zh">论文</span></h2>
+    <button id="motion" type="button" hidden>
+      <span class="when-on"><svg aria-hidden="true" class="ico control pause-icon"><use href="#i-pause"/></svg><span class="en">Static figures</span><span class="zh">切换静态图</span></span>
+      <span class="when-off"><svg aria-hidden="true" class="ico control play-icon"><use href="#i-play"/></svg><span class="en">Animate previews</span><span class="zh">播放动态预览</span></span>
+    </button>
+    </div>
     <p class="sec-note">
       <span class="en">Citations from <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>, refreshed <!--CITE-STAMP-->Dec 2026<!--/CITE-STAMP-->. See my profile on <a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</span>
       <span class="zh">引用数据来自 <a href="https://openalex.org/" target="_blank" rel="noopener">OpenAlex</a>，更新于 <!--CITE-STAMP-ZH-->2026 年 12 月<!--/CITE-STAMP-ZH-->。个人主页见 <a href="https://scholar.google.com/citations?user=kPv8AKkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>。</span>
     </p>
 
+    <p id="preview-note" hidden><span class="en">Illustrations explain the research ideas. Project videos and GIFs come from the authors.</span><span class="zh">概念动画仅用于说明研究思路。标注为项目视频或动图的素材来自论文作者。</span></p>
     <div class="pub-bar">
       <select id="pub-topic" aria-label="Filter publications by research topic">
         <option value="all" data-en="All topics" data-zh="所有方向">All topics</option>
@@ -257,7 +267,7 @@
     <ol class="pubs" id="pub-list" role="list" lang="en">
 
       <li class="pub" data-type="preprint" data-year="2026" data-topic="vision">
-        <a class="pub-fig" href="https://arxiv.org/abs/2612.09260" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="upshot" href="https://xh-xihe.github.io/upshot/#pong" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 220 150"><use href="#t-upshot"/></svg></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Preprint</span><span class="zh">预印本</span></span><h3 class="pub-title"><a href="https://arxiv.org/abs/2612.09260" target="_blank" rel="noopener">Upshot: Measuring and Repairing Action Consequences in Game World Models</a></h3>
@@ -265,14 +275,15 @@
           <p class="pub-venue"><span class="eprint"><a href="https://arxiv.org/abs/2612.09260" target="_blank" rel="noopener">arXiv:2612.09260</a></span> · 2026</p>
           <p class="pub-tldr">We compare the effect of the same action in a game and in generated video, then train the model to reproduce the change recorded by the game.</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/2612.09260" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://xh-xihe.github.io/upshot/" target="_blank" rel="noopener">Project</a>
+            <a href="https://arxiv.org/abs/2612.09260" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
+            <a href="https://xh-xihe.github.io/upshot/" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource project-icon"><use href="#i-project"/></svg>Project</a>
+            <a href="https://xh-xihe.github.io/upshot/#pong" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource vision-icon"><use href="#i-vision"/></svg>Demo</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="preprint" data-year="2026" data-topic="vision">
-        <a class="pub-fig" href="https://arxiv.org/abs/2611.40245" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="msiu" href="https://arxiv.org/abs/2611.40245" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 220 150"><use href="#t-msiu"/></svg></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Preprint</span><span class="zh">预印本</span></span><h3 class="pub-title"><a href="https://arxiv.org/abs/2611.40245" target="_blank" rel="noopener">MSIU-Bench: Evaluating and Improving Multimodal Social Interaction Understanding in Multimodal LLMs</a></h3>
@@ -280,13 +291,13 @@
           <p class="pub-venue"><span class="eprint"><a href="https://arxiv.org/abs/2611.40245" target="_blank" rel="noopener">arXiv:2611.40245</a></span> · 2026</p>
           <p class="pub-tldr">Across 4,260 video clips, 24 tasks test whether models can identify speakers, track who they address and follow changing roles in a conversation.</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/2611.40245" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/abs/2611.40245" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="journal" data-year="2026" data-topic="codes">
-        <a class="pub-fig" href="https://doi.org/10.1103/vn2w-p188" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="qcode-agents" href="https://doi.org/10.1103/vn2w-p188" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-qcode-agents.webp" alt="" loading="lazy" decoding="async" width="520" height="221"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Journal</span><span class="zh">期刊</span></span><h3 class="pub-title"><a href="https://doi.org/10.1103/vn2w-p188" target="_blank" rel="noopener">Lean-Verified Discovery of Exact Nonadditive Quantum Codes with Artificial Intelligence Assistants</a></h3>
@@ -294,14 +305,14 @@
           <p class="pub-venue"><em>PRX Intelligence</em> <strong>1</strong>(2), 023018 · 2026</p>
           <p class="pub-tldr">AI agents search for nonadditive quantum codes with prescribed transversal gates. Independent Lean proofs certify 14,116 codes on up to six qubits.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1103/vn2w-p188" target="_blank" rel="noopener">DOI</a>
-            <a href="https://github.com/xh-xihe/multi-agent-qcode-codesign" target="_blank" rel="noopener">Code</a>
+            <a href="https://doi.org/10.1103/vn2w-p188" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
+            <a href="https://github.com/xh-xihe/multi-agent-qcode-codesign" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource github-icon"><use href="#i-github"/></svg>Code</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2026" data-topic="vision">
-        <a class="pub-fig" href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="speech" href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 220 150"><use href="#t-speech"/></svg></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener">Talking to Me or Someone Else? Rethinking Talk-to-Me Detection in Egocentric Videos</a></h3>
@@ -309,13 +320,13 @@
           <p class="pub-venue"><em>ACM Multimedia</em>, pp. 1664–1673 · 2026</p>
           <p class="pub-tldr">We study how to distinguish speech directed at the camera wearer from speech directed at another person, self-talk and background sounds.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener">DOI</a>
+            <a href="https://doi.org/10.1145/3767308.3836441" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="preprint" data-year="2026" data-topic="codes">
-        <a class="pub-fig" href="https://arxiv.org/abs/2610.29955" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="finite" href="https://github.com/xh-xihe/sslp-classification" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 220 150"><use href="#t-finite"/></svg></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Preprint</span><span class="zh">预印本</span></span><h3 class="pub-title"><a href="https://arxiv.org/abs/2610.29955" target="_blank" rel="noopener">Finite Classification of Transversal Diagonal Gates Beyond Stabilizer Codes</a></h3>
@@ -323,14 +334,14 @@
           <p class="pub-venue"><span class="eprint"><a href="https://arxiv.org/abs/2610.29955" target="_blank" rel="noopener">arXiv:2610.29955</a></span> · 2026</p>
           <p class="pub-tldr">A bound on physical gate order reduces classification to a finite search. For six-qubit codes encoding one qubit at distance three, we find 15 realizable symmetry classes.</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/2610.29955" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://github.com/xh-xihe/sslp-classification" target="_blank" rel="noopener">Proofs</a>
+            <a href="https://arxiv.org/abs/2610.29955" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
+            <a href="https://github.com/xh-xihe/sslp-classification" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource codes-icon"><use href="#i-codes"/></svg>Proofs</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="preprint" data-year="2026" data-topic="codes">
-        <a class="pub-fig" href="https://arxiv.org/abs/2604.21800" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="variance" href="https://arxiv.org/abs/2604.21800" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-variance.webp" alt="" loading="lazy" decoding="async" width="520" height="166"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Preprint</span><span class="zh">预印本</span></span><h3 class="pub-title"><a href="https://arxiv.org/abs/2604.21800" target="_blank" rel="noopener">Variance Geometry of Exact Pauli-Detecting Codes: Continuous Landscapes Beyond Stabilizers</a></h3>
@@ -338,13 +349,13 @@
           <p class="pub-venue"><span class="eprint"><a href="https://arxiv.org/abs/2604.21800" target="_blank" rel="noopener">arXiv:2604.21800</a></span> · 2026</p>
           <p class="pub-tldr">Exact error-detecting codes turn out to form connected continuous families governed by a single scalar derived from the Knill–Laflamme conditions, with stabilizer codes occupying only measure-zero points of a much larger continuum.</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/2604.21800" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/abs/2604.21800" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2026" data-topic="codes">
-        <a class="pub-fig" href="https://doi.org/10.1109/DCAS69364.2026.11544392" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="gates" href="https://doi.org/10.1109/DCAS69364.2026.11544392" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 220 150"><use href="#t-gates"/></svg></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://doi.org/10.1109/DCAS69364.2026.11544392" target="_blank" rel="noopener">Co-Designing Quantum Codes with Transversal Diagonal Gates via Multi-Agent Systems</a></h3>
@@ -352,15 +363,15 @@
           <p class="pub-venue"><em>IEEE Dallas Circuits and Systems Conference (DCAS)</em>, pp. 1–6 · 2026</p>
           <p class="pub-tldr">A team of AI agents searches for quantum codes and transversal diagonal gates together, using symbolic constraints to generate candidates and check their logical action.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1109/DCAS69364.2026.11544392" target="_blank" rel="noopener">DOI</a>
-            <a href="https://arxiv.org/abs/2510.20728" target="_blank" rel="noopener">arXiv</a>
-            <a href="https://github.com/xh-xihe/multi-agent-qcode-codesign" target="_blank" rel="noopener">Code</a>
+            <a href="https://doi.org/10.1109/DCAS69364.2026.11544392" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
+            <a href="https://arxiv.org/abs/2510.20728" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
+            <a href="https://github.com/xh-xihe/multi-agent-qcode-codesign" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource github-icon"><use href="#i-github"/></svg>Code</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="preprint" data-year="2024" data-topic="learning">
-        <a class="pub-fig" href="https://arxiv.org/abs/2411.01822" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="fusion" href="https://arxiv.org/abs/2411.01822" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-fusion.webp" alt="" loading="lazy" decoding="async" width="520" height="161"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Preprint</span><span class="zh">预印本</span></span><h3 class="pub-title"><a href="https://arxiv.org/abs/2411.01822" target="_blank" rel="noopener">Distribution Alignment Based Transfer Fusion Frameworks on Quantum Devices for Seeking Quantum Advantages</a></h3>
@@ -368,13 +379,13 @@
           <p class="pub-venue"><span class="eprint"><a href="https://arxiv.org/abs/2411.01822" target="_blank" rel="noopener">arXiv:2411.01822</a></span> · 2024</p>
           <p class="pub-tldr">Attacks quantum machine learning's data-scarcity problem by fusing two related domains through a quantum information infusion channel — a QBLAS route with quadratic speedup, and a variational route that matches state-of-the-art quantum domain adaptation.</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/2411.01822" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/abs/2411.01822" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="preprint" data-year="2020" data-topic="measurement">
-        <a class="pub-fig" href="https://arxiv.org/abs/2004.01216" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="metrology" href="https://arxiv.org/abs/2004.01216" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-metrology.webp" alt="" loading="lazy" decoding="async" width="486" height="157"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Preprint</span><span class="zh">预印本</span></span><h3 class="pub-title"><a href="https://arxiv.org/abs/2004.01216" target="_blank" rel="noopener">Exponential Enhancement of Quantum Metrology Using Continuous Variables</a></h3>
@@ -382,13 +393,13 @@
           <p class="pub-venue"><span class="eprint"><a href="https://arxiv.org/abs/2004.01216" target="_blank" rel="noopener">arXiv:2004.01216</a></span> · 2020 · <span class="dim">presented at AQIS 2020</span></p>
           <p class="pub-tldr">Continuous-variable resources of only linear complexity are shown to deliver an exponential enhancement in metrological precision.</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/2004.01216" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/abs/2004.01216" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="preprint" data-year="2019" data-topic="learning">
-        <a class="pub-fig" href="https://arxiv.org/abs/1912.09113" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="qtca" href="https://arxiv.org/abs/1912.09113" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-qtca.webp" alt="" loading="lazy" decoding="async" width="520" height="329"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Preprint</span><span class="zh">预印本</span></span><h3 class="pub-title"><a href="https://arxiv.org/abs/1912.09113" target="_blank" rel="noopener">Quantum Transfer Component Analysis for Domain Adaptation</a></h3>
@@ -396,26 +407,26 @@
           <p class="pub-venue"><span class="eprint"><a href="https://arxiv.org/abs/1912.09113" target="_blank" rel="noopener">arXiv:1912.09113</a></span> · 2019</p>
           <p class="pub-tldr">Quantum implementations of transfer component analysis learn a shared latent feature space across two domains, the linear-algebra version running in time polylogarithmic in the sample count.</p>
           <p class="pub-links">
-            <a href="https://arxiv.org/abs/1912.09113" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://arxiv.org/abs/1912.09113" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="journal" data-year="2024" data-topic="other">
-        <span class="pub-fig" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#t-carbon"/></svg></span>
+        <span class="pub-fig" data-preview="carbon" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#t-carbon"/></svg></span>
         <div class="pub-body">
           <span class="kind"><span class="en">Journal</span><span class="zh">期刊</span></span><h3 class="pub-title"><a href="https://doi.org/10.1016/j.scitotenv.2023.169141" target="_blank" rel="noopener">A State-of-the-Art Review on Biomass-Derived Carbon Materials for Supercapacitor Applications: From Precursor Selection to Design Optimization</a></h3>
           <p class="pub-authors">Hengyuan Hu, Minglei Yan, Jietao Jiang, Ankui Huang, Sicheng Cai, Linxuan Lan, Kewei Ye, Danlei Chen, Kewen Tang, Qin Zuo, Yun Zeng, Wei Tang, Junheng Fu, Chenglu Jiang, Yong Wang, Zhenhua Yan, <span class="me">Xi He</span>, Liang Qiao, Yang Zhao</p>
           <p class="pub-venue"><em>Science of The Total Environment</em> <strong>912</strong>, 169141 · 2024<span class="cites" title="Citations recorded by OpenAlex">121 citations</span></p>
           <p class="pub-tldr">A review tracing biomass-derived carbon materials for supercapacitors from precursor selection through activation chemistry to device-level design optimization.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1016/j.scitotenv.2023.169141" target="_blank" rel="noopener">DOI</a>
+            <a href="https://doi.org/10.1016/j.scitotenv.2023.169141" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="journal" data-year="2023" data-topic="learning">
-        <a class="pub-fig" href="https://doi.org/10.1007/s11128-023-03846-0" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="qcda" href="https://doi.org/10.1007/s11128-023-03846-0" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-qcda.webp" alt="" loading="lazy" decoding="async" width="520" height="457"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Journal</span><span class="zh">期刊</span></span><h3 class="pub-title"><a href="https://doi.org/10.1007/s11128-023-03846-0" target="_blank" rel="noopener">Quantum Classifiers for Domain Adaptation</a></h3>
@@ -423,14 +434,14 @@
           <p class="pub-venue"><em>Quantum Information Processing</em> <strong>22</strong>(2), 105 · 2023<span class="eprint"><a href="https://arxiv.org/abs/2110.02808" target="_blank" rel="noopener">arXiv:2110.02808</a></span><span class="cites" title="Citations recorded by OpenAlex">4 citations</span></p>
           <p class="pub-tldr">Two quantum domain-adaptation classifiers carry labels from a source domain to an unlabelled target — one needing resources only logarithmic in the data's size and dimension, one built for near-term hardware.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1007/s11128-023-03846-0" target="_blank" rel="noopener">DOI</a>
-            <a href="https://arxiv.org/abs/2110.02808" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://doi.org/10.1007/s11128-023-03846-0" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
+            <a href="https://arxiv.org/abs/2110.02808" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="journal" data-year="2020" data-topic="learning">
-        <a class="pub-fig" href="https://doi.org/10.1103/PhysRevA.102.062403" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="qsa" href="https://doi.org/10.1103/PhysRevA.102.062403" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-qsa.webp" alt="" loading="lazy" decoding="async" width="520" height="318"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Journal</span><span class="zh">期刊</span></span><h3 class="pub-title"><a href="https://doi.org/10.1103/PhysRevA.102.062403" target="_blank" rel="noopener">Quantum Subspace Alignment for Domain Adaptation</a></h3>
@@ -438,14 +449,14 @@
           <p class="pub-venue"><em>Physical Review A</em> <strong>102</strong>, 062403 · 2020 <span class="tag">Sole author</span><span class="eprint"><a href="https://arxiv.org/abs/2001.02472" target="_blank" rel="noopener">arXiv:2001.02472</a></span><span class="cites" title="Citations recorded by OpenAlex">12 citations</span></p>
           <p class="pub-tldr">Two quantum subspace-alignment schemes let a classifier trained on labelled data transfer to a different unlabelled dataset — one with quadratic speedup in sample number and dimension, one variational and competitive with the classical algorithm on near-term hardware.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1103/PhysRevA.102.062403" target="_blank" rel="noopener">DOI</a>
-            <a href="https://arxiv.org/abs/2001.02472" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://doi.org/10.1103/PhysRevA.102.062403" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
+            <a href="https://arxiv.org/abs/2001.02472" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="journal" data-year="2020" data-topic="learning">
-        <a class="pub-fig" href="https://doi.org/10.1103/PhysRevA.102.032410" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="qca" href="https://doi.org/10.1103/PhysRevA.102.032410" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-qca.webp" alt="" loading="lazy" decoding="async" width="520" height="496"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Journal</span><span class="zh">期刊</span></span><h3 class="pub-title"><a href="https://doi.org/10.1103/PhysRevA.102.032410" target="_blank" rel="noopener">Quantum Correlation Alignment for Unsupervised Domain Adaptation</a></h3>
@@ -453,14 +464,14 @@
           <p class="pub-venue"><em>Physical Review A</em> <strong>102</strong>, 032410 · 2020 <span class="tag">Sole author</span><span class="eprint"><a href="https://arxiv.org/abs/2005.03355" target="_blank" rel="noopener">arXiv:2005.03355</a></span><span class="cites" title="Citations recorded by OpenAlex">16 citations</span></p>
           <p class="pub-tldr">Implements CORAL — decorrelating and realigning a labelled source dataset onto an unlabelled target — on quantum devices two ways: a QBLAS route with exponential speedup, and a variational hybrid matching classical CORAL on synthetic, Iris and handwritten-digit data.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1103/PhysRevA.102.032410" target="_blank" rel="noopener">DOI</a>
-            <a href="https://arxiv.org/abs/2005.03355" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://doi.org/10.1103/PhysRevA.102.032410" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
+            <a href="https://arxiv.org/abs/2005.03355" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="journal" data-year="2020" data-topic="learning">
-        <a class="pub-fig" href="https://doi.org/10.1007/s11128-020-02818-y" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="qlle" href="https://doi.org/10.1007/s11128-020-02818-y" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-qlle.webp" alt="" loading="lazy" decoding="async" width="520" height="567"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Journal</span><span class="zh">期刊</span></span><h3 class="pub-title"><a href="https://doi.org/10.1007/s11128-020-02818-y" target="_blank" rel="noopener">Quantum Locally Linear Embedding for Nonlinear Dimensionality Reduction</a></h3>
@@ -468,14 +479,14 @@
           <p class="pub-venue"><em>Quantum Information Processing</em> <strong>19</strong>(9), 309 · 2020<span class="eprint"><a href="https://arxiv.org/abs/1910.07854" target="_blank" rel="noopener">arXiv:1910.07854</a></span><span class="cites" title="Citations recorded by OpenAlex">32 citations</span></p>
           <p class="pub-tldr">Two quantum implementations of locally linear embedding compress nonlinear high-dimensional data while preserving its manifold structure, the linear-algebra version giving quadratic speedup over classical LLE.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1007/s11128-020-02818-y" target="_blank" rel="noopener">DOI</a>
-            <a href="https://arxiv.org/abs/1910.07854" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://doi.org/10.1007/s11128-020-02818-y" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
+            <a href="https://arxiv.org/abs/1910.07854" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2023" data-topic="vision">
-        <a class="pub-fig" href="https://www.ijcai.org/proceedings/2023/113" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="citnet" href="https://www.ijcai.org/proceedings/2023/113" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <img src="assets/papers/t-citnet.webp" alt="" loading="lazy" decoding="async" width="520" height="122"></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://www.ijcai.org/proceedings/2023/113" target="_blank" rel="noopener">CiT-Net: Convolutional Neural Networks Hand in Hand with Vision Transformers for Medical Image Segmentation</a></h3>
@@ -483,15 +494,15 @@
           <p class="pub-venue"><em>IJCAI-23</em>, pp. 1017–1025 · 2023 <span class="tag">Macao SAR</span><span class="eprint"><a href="https://arxiv.org/abs/2306.03373" target="_blank" rel="noopener">arXiv:2306.03373</a></span><span class="cites" title="Citations recorded by OpenAlex">51 citations</span></p>
           <p class="pub-tldr">A dual-branch architecture in which convolutions and vision transformers interact throughout the network rather than in sequence, improving medical image segmentation.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.24963/ijcai.2023/113" target="_blank" rel="noopener">DOI</a>
-            <a href="https://www.ijcai.org/proceedings/2023/0113.pdf" target="_blank" rel="noopener">PDF</a>
-            <a href="https://arxiv.org/abs/2306.03373" target="_blank" rel="noopener">arXiv</a>
+            <a href="https://doi.org/10.24963/ijcai.2023/113" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
+            <a href="https://www.ijcai.org/proceedings/2023/0113.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource cv-icon"><use href="#i-cv"/></svg>PDF</a>
+            <a href="https://arxiv.org/abs/2306.03373" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource arxiv-icon"><use href="#i-arxiv"/></svg>arXiv</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2023" data-topic="learning">
-        <a class="pub-fig" href="https://doi.org/10.1109/PRAI59366.2023.10332071" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="qjda" href="https://doi.org/10.1109/PRAI59366.2023.10332071" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 220 150"><use href="#t-qjda"/></svg></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://doi.org/10.1109/PRAI59366.2023.10332071" target="_blank" rel="noopener">Quantum Joint Distribution Adaptation on the Universal Quantum Computer</a></h3>
@@ -499,13 +510,13 @@
           <p class="pub-venue"><em>IEEE PRAI 2023</em>, pp. 806–811 · 2023</p>
           <p class="pub-tldr">Adapts the joint distribution of features and labels across domains on a universal quantum computer, rather than the marginals alone.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1109/PRAI59366.2023.10332071" target="_blank" rel="noopener">DOI</a>
+            <a href="https://doi.org/10.1109/PRAI59366.2023.10332071" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2023" data-topic="learning">
-        <a class="pub-fig" href="https://doi.org/10.1145/3590003.3590054" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="qksa" href="https://doi.org/10.1145/3590003.3590054" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 220 150"><use href="#t-qksa"/></svg></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://doi.org/10.1145/3590003.3590054" target="_blank" rel="noopener">Quantum Kernel Subspace Alignment for Unsupervised Domain Adaptation</a></h3>
@@ -513,13 +524,13 @@
           <p class="pub-venue"><em>CACML 2023</em>, pp. 294–297 · 2023<span class="cites" title="Citations recorded by OpenAlex">1 citation</span></p>
           <p class="pub-tldr">Aligns source and target subspaces inside a quantum kernel feature space, extending subspace alignment to the nonlinear regime without labels in the target domain.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1145/3590003.3590054" target="_blank" rel="noopener">DOI</a>
+            <a href="https://doi.org/10.1145/3590003.3590054" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2022" data-topic="vision">
-        <a class="pub-fig" href="https://doi.org/10.1109/ICASSP43922.2022.9746587" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <a class="pub-fig" data-preview="genn" href="https://doi.org/10.1109/ICASSP43922.2022.9746587" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
           <svg viewBox="0 0 220 150"><use href="#t-genn"/></svg></a>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://doi.org/10.1109/ICASSP43922.2022.9746587" target="_blank" rel="noopener">Global Evolution Neural Network for Segmentation of Remote Sensing Images</a></h3>
@@ -527,46 +538,46 @@
           <p class="pub-venue"><em>IEEE ICASSP 2022</em>, pp. 5093–5097 · 2022<span class="cites" title="Citations recorded by OpenAlex">1 citation</span></p>
           <p class="pub-tldr">Two global evolution strategies for remote-sensing segmentation: knowledge enhancement, which reactivates dead convolution kernels by converging different models, and a dict-attention module that learns relationships across the whole training set rather than within a single sample.</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1109/ICASSP43922.2022.9746587" target="_blank" rel="noopener">DOI</a>
+            <a href="https://doi.org/10.1109/ICASSP43922.2022.9746587" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a>
           </p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2019" data-topic="learning">
-        <span class="pub-fig" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#t-manifold"/></svg></span>
+        <span class="pub-fig" data-preview="manifold" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#t-manifold"/></svg></span>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://meetings-archive.aps.org/mar/2019/e27/9/" target="_blank" rel="noopener">Quantum Manifold Learning Algorithms for Dimensionality Reduction</a></h3>
           <p class="pub-authors"><span class="me">Xi He</span>, Li Sun, Xiaokai Hou, Xiaoting Wang</p>
           <p class="pub-venue"><em>APS March Meeting 2019</em>, abstract E27.009 · Boston, USA</p>
           <p class="pub-tldr">Quantum algorithms for manifold learning that reduce dimensionality while preserving local geometric structure.</p>
-          <p class="pub-links"><a href="https://meetings-archive.aps.org/mar/2019/e27/9/" target="_blank" rel="noopener">Abstract</a></p>
+          <p class="pub-links"><a href="https://meetings-archive.aps.org/mar/2019/e27/9/" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource papers-icon"><use href="#i-papers"/></svg>Abstract</a></p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2019" data-topic="learning">
-        <span class="pub-fig" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#t-qlr"/></svg></span>
+        <span class="pub-fig" data-preview="qlr" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#t-qlr"/></svg></span>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://meetings-archive.aps.org/mar/2019/g70/366/" target="_blank" rel="noopener">Quantum Linear Regression with Regularization</a></h3>
           <p class="pub-authors">Xiaokai Hou, <span class="me">Xi He</span>, Chufan Lv, Dingding Wen, Xiaoting Wang</p>
           <p class="pub-venue"><em>APS March Meeting 2019</em>, abstract G70.366 · Boston, USA</p>
           <p class="pub-tldr">A quantum linear-regression routine carrying an explicit regularization term to control overfitting.</p>
-          <p class="pub-links"><a href="https://meetings-archive.aps.org/mar/2019/g70/366/" target="_blank" rel="noopener">Abstract</a></p>
+          <p class="pub-links"><a href="https://meetings-archive.aps.org/mar/2019/g70/366/" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource papers-icon"><use href="#i-papers"/></svg>Abstract</a></p>
         </div>
       </li>
 
       <li class="pub" data-type="conference" data-year="2017" data-topic="other">
-        <span class="pub-fig" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#t-tjunction"/></svg></span>
+        <span class="pub-fig" data-preview="tjunction" aria-hidden="true"><svg viewBox="0 0 220 150"><use href="#t-tjunction"/></svg></span>
         <div class="pub-body">
           <span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span><h3 class="pub-title"><a href="https://doi.org/10.1109/APUSNCURSINRSM.2017.8072413" target="_blank" rel="noopener">A Novel T-Junction Waveguide Power Divider with Anti-Phases and Broad Bandwidth</a></h3>
           <p class="pub-authors">Peng Zhao, Qingyuan Wang, Fan Zhang, <span class="me">Xi He</span></p>
           <p class="pub-venue"><em>IEEE AP-S/URSI 2017</em>, pp. 741–742 · 2017</p>
           <p class="pub-tldr">A T-junction waveguide divider producing anti-phase outputs while holding a broad operating bandwidth.</p>
-          <p class="pub-links"><a href="https://doi.org/10.1109/APUSNCURSINRSM.2017.8072413" target="_blank" rel="noopener">DOI</a></p>
+          <p class="pub-links"><a href="https://doi.org/10.1109/APUSNCURSINRSM.2017.8072413" target="_blank" rel="noopener"><svg aria-hidden="true" class="ico resource doi-icon"><use href="#i-doi"/></svg>DOI</a></p>
         </div>
       </li>
 
       <li class="pub" data-type="patent" data-year="2018" data-topic="other">
-        <span class="pub-fig" aria-hidden="true"><img src="assets/papers/t-pat-ridge.webp" alt="" loading="lazy" decoding="async" width="520" height="367"></span>
+        <span class="pub-fig" data-preview="pat-ridge" aria-hidden="true"><img src="assets/papers/t-pat-ridge.webp" alt="" loading="lazy" decoding="async" width="520" height="367"></span>
         <div class="pub-body">
           <span class="kind"><span class="en">Patent</span><span class="zh">专利</span></span><h3 class="pub-title">Wideband Ridge Transmission Line Coupling Structure</h3>
           <p class="pub-authors">Qingyuan Wang, <span class="me">Xi He</span>, Peng Zhao</p>
@@ -576,7 +587,7 @@
       </li>
 
       <li class="pub" data-type="patent" data-year="2017" data-topic="other">
-        <span class="pub-fig" aria-hidden="true"><img src="assets/papers/t-pat-filter.webp" alt="" loading="lazy" decoding="async" width="520" height="280"></span>
+        <span class="pub-fig" data-preview="pat-filter" aria-hidden="true"><img src="assets/papers/t-pat-filter.webp" alt="" loading="lazy" decoding="async" width="520" height="280"></span>
         <div class="pub-body">
           <span class="kind"><span class="en">Patent</span><span class="zh">专利</span></span><h3 class="pub-title">Back-Hole Coupled Ridge Transmission Line Filter Structure</h3>
           <p class="pub-authors">Qingyuan Wang, Tianyu Zhang, <span class="me">Xi He</span></p>
@@ -586,7 +597,7 @@
       </li>
 
       <li class="pub" data-type="patent" data-year="2017" data-topic="other">
-        <span class="pub-fig" aria-hidden="true"><img src="assets/papers/t-pat-omt.webp" alt="" loading="lazy" decoding="async" width="520" height="635"></span>
+        <span class="pub-fig" data-preview="pat-omt" aria-hidden="true"><img src="assets/papers/t-pat-omt.webp" alt="" loading="lazy" decoding="async" width="520" height="635"></span>
         <div class="pub-body">
           <span class="kind"><span class="en">Patent</span><span class="zh">专利</span></span><h3 class="pub-title">Orthogonal Mode Adapter with Mirror Symmetrical Structure</h3>
           <p class="pub-authors">Qingyuan Wang, <span class="me">Xi He</span>, Peng Zhao</p>
@@ -606,7 +617,7 @@
 
   <!-- ─────────────── TALKS ─────────────── -->
   <section id="talks" class="sec">
-    <h2 class="sec-h"><span class="en">Conference Talks</span><span class="zh">会议报告</span></h2>
+    <h2 class="sec-h"><svg aria-hidden="true" class="ico heading-icon mic-icon"><use href="#i-mic"/></svg><span class="en">Conference Talks</span><span class="zh">会议报告</span></h2>
     <ol class="rows" role="list" lang="en">
       <li>
         <span class="row-when">Mar 2026</span>
@@ -644,9 +655,9 @@
 
   <!-- ─────────────── EXPERIENCE / CV ─────────────── -->
   <section id="cv" class="sec">
-    <h2 class="sec-h"><span class="en">Experience</span><span class="zh">履历</span></h2>
+    <h2 class="sec-h"><svg aria-hidden="true" class="ico heading-icon work-icon"><use href="#i-work"/></svg><span class="en">Experience</span><span class="zh">履历</span></h2>
 
-    <h3 class="sub-h"><span class="en">Positions</span><span class="zh">工作经历</span></h3>
+    <h3 class="sub-h"><svg aria-hidden="true" class="ico heading-icon work-icon"><use href="#i-work"/></svg><span class="en">Positions</span><span class="zh">工作经历</span></h3>
     <ol class="timeline" role="list">
       <li class="now">
         <span class="tl-when">2025 — <span class="en">present</span><span class="zh">至今</span></span>
@@ -674,7 +685,7 @@
       </li>
     </ol>
 
-    <h3 class="sub-h"><span class="en">Education</span><span class="zh">教育经历</span></h3>
+    <h3 class="sub-h"><svg aria-hidden="true" class="ico heading-icon scholar-icon"><use href="#i-scholar"/></svg><span class="en">Education</span><span class="zh">教育经历</span></h3>
     <ol class="timeline" role="list">
       <li>
         <span class="tl-when">2017 — 2021</span>
@@ -704,7 +715,7 @@
       </li>
     </ol>
 
-    <h3 class="sub-h"><span class="en">Grants</span><span class="zh">科研项目</span></h3>
+    <h3 class="sub-h"><svg aria-hidden="true" class="ico heading-icon grant-icon"><use href="#i-grant"/></svg><span class="en">Grants</span><span class="zh">科研项目</span></h3>
     <ol class="rows rows-grant" role="list">
       <li>
         <span class="row-when">2023 — 2026</span>
@@ -723,7 +734,7 @@
       </li>
     </ol>
 
-    <h3 class="sub-h"><span class="en">Honors</span><span class="zh">荣誉奖励</span></h3>
+    <h3 class="sub-h"><svg aria-hidden="true" class="ico heading-icon award-icon"><use href="#i-award"/></svg><span class="en">Honors</span><span class="zh">荣誉奖励</span></h3>
     <ul class="honors" role="list">
       <li><span class="yr">2020</span><span class="en">Academic Scholarship for Doctoral Students</span><span class="zh">博士研究生学业奖学金</span></li>
       <li><span class="yr">2019</span><span class="en">Academic Scholarship for Doctoral Students</span><span class="zh">博士研究生学业奖学金</span></li>
@@ -738,7 +749,7 @@
   </section>
 
   <section id="service" class="sec">
-    <h2><span class="en">Academic service</span><span class="zh">学术服务</span></h2>
+    <h2><svg aria-hidden="true" class="ico heading-icon service-icon"><use href="#i-service"/></svg><span class="en">Academic service</span><span class="zh">学术服务</span></h2>
     <p class="service">
       <span class="service-label"><span class="en">Editorial Board Member</span><span class="zh">期刊编委</span></span>
       <span lang="en">Computer Science and Technology</span>
@@ -766,7 +777,7 @@
 
   <!-- ─────────────── CONTACT ─────────────── -->
   <section id="contact" class="sec">
-    <h2 class="sec-h"><span class="en">Contact</span><span class="zh">联系方式</span></h2>
+    <h2 class="sec-h"><svg aria-hidden="true" class="ico heading-icon email-icon"><use href="#i-email"/></svg><span class="en">Contact</span><span class="zh">联系方式</span></h2>
     <dl class="contact">
       <dt><span class="en">Email</span><span class="zh">邮箱</span></dt>
       <dd>
@@ -802,6 +813,27 @@
      <svg><use …/></svg> inside .pub-fig for <img src="assets/papers/x.png" alt="">.
      ═══════════════════════════════════════════════════════════════════ -->
 <svg width="0" height="0" class="sprite" aria-hidden="true"><defs>
+<symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="4.3" cy="11" rx="2.2" ry="3"/><ellipse cx="9" cy="6.2" rx="2.2" ry="3.1"/><ellipse cx="15" cy="6.2" rx="2.2" ry="3.1"/><ellipse cx="19.7" cy="11" rx="2.2" ry="3"/><path d="M12 10c3.6 0 8.4 6.7 6.4 9.7-1.6 2.3-4.4.3-6.4.3s-4.8 2-6.4-.3C3.6 16.7 8.4 10 12 10"/></g></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v6L3 19q-.7 2 2 2h14q2.7 0 2-2L14 9V3M7 14q3-2 6 0t5 0"/><circle cx="12" cy="17" r=".8"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M3 10h5l11-5v14L8 14H3Zm5 4 2 6H6l-2-6m4-4v4m14-4v4"/></symbol>
+<symbol id="i-papers" viewBox="0 0 24 24"><path d="M3 4q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1Zm9 1v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4q0-1 1-1h6q1 0 1 1v3M2 12q10 4 20 0m-10 1v3"/></symbol>
+<symbol id="i-service" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M6 20v-2a6 5 0 0 1 12 0v2M5 5a3 3 0 1 0 0 6m14-6a3 3 0 1 1 0 6M2 18v-2q0-2 3-2m17 4v-2q0-2-3-2"/></symbol>
+<symbol id="i-grant" viewBox="0 0 24 24"><path d="M2 9 12 3l10 6H2Zm1 12h18M6 12v6m6-6v6m6-6v6"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 1 1-10 0ZM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-5 1h10"/></symbol>
+<symbol id="i-learning" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="4.4" transform="rotate(44 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.4" transform="rotate(-44 12 12)"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-codes" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5q.5 7.5 8.5 11 8-3.5 8.5-11V6ZM8 12l3 3 5-6"/></symbol>
+<symbol id="i-measurement" viewBox="0 0 24 24"><path d="M2 17a10 10 0 1 1 20 0M12 15l5-6M5 13l1 1m1-6 1 1m4-4v2m6 7 1-1"/><circle cx="12" cy="15" r="1.6"/><path d="M5 20h14"/></symbol>
+<symbol id="i-vision" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3v10l-6-3m-9-5 4 3-4 3Z"/></symbol>
+<symbol id="i-doi" viewBox="0 0 24 24"><path d="M8 8l2-2a5 5 0 0 1 8 8l-2 2M8 8l-2 2a5 5 0 0 0 8 8l2-2M9 15l6-6"/></symbol>
+<symbol id="i-project" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="i-arxiv" viewBox="0 0 24 24"><path d="m4 3 16 18M6 21 19 4M3 7l7 7"/></symbol>
 <symbol id="i-location" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
 <symbol id="i-orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 10v6m0-9v.1M11.5 8.5h2a3.75 3.75 0 0 1 0 7.5h-2z"/></symbol>
 <symbol id="i-email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6l9 7 9-7"/></symbol>
@@ -1121,6 +1153,7 @@
 </symbol>
 </defs></svg>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
+<script src="previews.js?v=1"></script>
 </body>
 </html>
