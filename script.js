@@ -17,11 +17,18 @@
   var $  = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  var paw = $('#surprise');
-  paw.hidden = false;
-  paw.addEventListener('click', function () {
-    var pinned = paw.parentNode.classList.toggle('pinned');
-    paw.setAttribute('aria-pressed', String(pinned));
+  // First tap previews the drawing. Another tap opens the full photo.
+  var portrait = $('.portrait');
+  var touchPortrait = false, portraitTimer;
+  portrait.addEventListener('pointerdown', function (event) {
+    touchPortrait = event.pointerType === 'touch' || event.pointerType === 'pen';
+  });
+  portrait.addEventListener('click', function (event) {
+    if (!touchPortrait || !event.detail || portrait.classList.contains('peek')) return;
+    event.preventDefault();
+    portrait.classList.add('peek');
+    clearTimeout(portraitTimer);
+    portraitTimer = setTimeout(function () { portrait.classList.remove('peek'); }, 2400);
   });
 
   var toastEl = $('#toast');

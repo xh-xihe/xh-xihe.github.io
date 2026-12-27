@@ -73,11 +73,22 @@ html[lang=zh] h2{font-size:clamp(25px,2.5vw,30px)}
 [data-theme=auto] #theme-toggle svg:last-child,[data-theme=dark] #theme-toggle svg:nth-child(2),[data-theme=light] #theme-toggle svg:first-child{display:block}
 /* The profile stays visible alongside the reading column. */
 .portrait-wrap{position:relative;display:block;width:clamp(136px,11vw,162px);margin:0 auto;border-radius:50%;outline-offset:5px}
-.portrait{position:relative;display:block;border-radius:inherit}
-.portrait img{display:block;width:100%;height:auto;border-radius:inherit}
-.playful{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
-.pinned .playful,.portrait:focus-visible .playful{opacity:1}
-@media(hover:hover){.portrait:hover .playful{opacity:1}}
+.portrait{display:block;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1;border-radius:inherit;outline-offset:5px;background:#102237}
+.portrait img{display:block;position:absolute;height:auto;pointer-events:none}
+/* Frame the original photo around the glasses, keeping the full image for the link. */
+.portrait .campus{width:332.78%;max-width:none;left:-121.53%;top:-58.33%;filter:brightness(1.11) saturate(.9)}
+.portrait .wink{inset:0;width:100%;opacity:0;transition:opacity .23s ease}
+.portrait::after{content:"";position:absolute;left:65%;top:37.2%;width:15%;aspect-ratio:1;opacity:0;background:#fff9db;clip-path:polygon(50% 0,57% 40%,68% 46%,100% 50%,68% 54%,57% 60%,50% 100%,43% 60%,32% 54%,0 50%,32% 46%,43% 40%)}
+@keyframes lens-glint{
+  0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-18deg)}
+  42%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(7deg)}
+}
+.portrait:is(:focus-visible,.peek) .wink{opacity:1}
+.portrait:is(:focus-visible,.peek)::after{animation:lens-glint .72s .18s ease-out both}
+@media(hover:hover){
+  .portrait:hover .wink{opacity:1}
+  .portrait:hover::after{animation:lens-glint .72s .18s ease-out both}
+}
 h1{font-weight:550;font-size:38px;line-height:1.12;letter-spacing:-.045em;margin:16px 0 9px}
 .role{font-weight:600;font-size:14px;text-wrap:balance;letter-spacing:-.015em;line-height:1.5;color:var(--ink)}
 .org{font-size:13px;margin-top:5px;text-wrap:balance}
@@ -292,9 +303,6 @@ mark{background:#ffe193;color:#122034}
 
 /* Small, colour-coded wayfinding marks */
 :root{--teal:light-dark(#08796f,#75d6c6);--violet:light-dark(#7152a7,#c6acff)}
-#surprise{position:absolute;right:2%;bottom:3%;display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--paper);color:var(--rust);box-shadow:0 0 0 3px var(--bg),0 3px 9px #28243e33}
-#surprise:hover,#surprise[aria-pressed=true]{background:var(--rust);color:var(--bg)}
-.paw{transform:rotate(17deg)}
 .heading-icon{width:.8em;height:.8em;margin-right:.33em;vertical-align:-.035em;color:var(--accent)}
 .sub-h .heading-icon{width:1.1em;height:1.1em;vertical-align:-.17em}
 .profiles a[href*=scholar] .ico{color:var(--accent)}
