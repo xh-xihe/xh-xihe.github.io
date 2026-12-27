@@ -11,7 +11,7 @@ index.html      all content + the paper-teaser SVG sprite
 styles.css      design tokens and every rule
 script.js       theme, language, publication filter/search, BibTeX export
 campus-night.jpg   campus photograph, framed in CSS and linked to the full view
-campus-wink.jpg    illustrated hover and keyboard preview, first tap on touchscreens
+beach-portrait.jpg   photo shown on hover, keyboard focus or the first tap
 previews.js     lazy paper animations with a static figure toggle
 cv.pdf          the published CV
                 (cv.tex is the source and is deliberately NOT published —

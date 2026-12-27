@@ -17,7 +17,7 @@
   var $  = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // First tap previews the drawing. Another tap opens the full photo.
+  // First tap previews the beach photo. Another tap opens the full photo.
   var portrait = $('.portrait');
   var touchPortrait = false, portraitTimer;
   portrait.addEventListener('pointerdown', function (event) {
