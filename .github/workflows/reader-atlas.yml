@@ -1,0 +1,59 @@
+name: Reader atlas
+on:
+  schedule:
+    - cron: '43 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/reader-atlas.yml'
+      - 'tools/update-atlas.py'
+      - 'assets/atlas/regions.json'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'xh-xihe/xh-xihe.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read location aggregates
+        env:
+          GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE || 'xh-xihe' }}
+          GOATCOUNTER_READ_TOKEN: ${{ secrets.GOATCOUNTER_READ_TOKEN }}
+        run: |
+          if [ -z "$GOATCOUNTER_READ_TOKEN" ]; then
+            echo "::notice::Waiting for a read-only GoatCounter token."
+            exit 0
+          fi
+          python3 tools/update-atlas.py
+      - name: Save coverage only when regions change
+        id: save
+        run: |
+          if git diff --quiet -- assets/atlas/regions.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/atlas/regions.json
+          git commit -m 'Refresh reader atlas coverage'
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.save.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.save.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - if: steps.save.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4
