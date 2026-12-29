@@ -5,6 +5,7 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -21,7 +22,8 @@ class NoRedirects(HTTPRedirectHandler):
 def coverage(fetch, now):
     # Location stats are grouped by calendar day, inclusive of both endpoints.
     end = now.replace(minute=0, second=0, microsecond=0)
-    params = dict(start=(end - timedelta(days=29)).isoformat(), end=end.isoformat(),
+    stamp = '%Y-%m-%dT%H:00:00Z'
+    params = dict(start=(end - timedelta(days=29)).strftime(stamp), end=end.strftime(stamp),
                   limit=100, offset=0, path_by_name='true', include_paths='/')
     result = set()
     for _ in range(5):
@@ -51,25 +53,45 @@ def refresh():
     if not site or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,61}', site):
         raise ValueError('Missing site')
     token = os.environ['GOATCOUNTER_READ_TOKEN'].strip()
-    if not token:
-        raise ValueError('Missing token')
+    if not token or not token.isascii() or any(ch.isspace() for ch in token):
+        raise SystemExit('Expected the raw GoatCounter API token only.')
     opener = build_opener(NoRedirects())
 
     def fetch(query):
         url = f'https://{site}.goatcounter.com/api/v0/stats/locations?{query}'
         req = Request(url, headers={'Authorization': 'Bearer ' + token,
-                                    'Content-Type': 'application/json'})
+                                    'User-Agent': 'XiHe-ReaderAtlas/1.0 (+https://xh-xihe.github.io/)',
+                                    'Accept': 'application/json', 'Content-Type': 'application/json'})
         with opener.open(req, timeout=20) as response:
             return json.load(response)
 
+    codes = None
     for attempt in range(3):
         try:
             codes = coverage(fetch, datetime.now(timezone.utc))
             break
-        except (OSError, ValueError, KeyError, TypeError):
-            if attempt == 2:
-                raise SystemExit('Atlas unchanged. Check the read-only token and location service.') from None
+        except HTTPError as exc:
+            # Never log a response body, URL, token or any visitor data.
+            reason = {
+                400: 'Invalid location filter or date range',
+                401: 'Check the configured site and API token',
+                403: 'Check read statistics permission',
+                404: 'Check the configured site and API path',
+                429: 'Rate limit reached',
+            }.get(exc.code, 'Location service unavailable')
+            message = f'HTTP {exc.code}. {reason}.'
+            if exc.code < 500 and exc.code != 429:
+                break
+        except OSError:
+            message = 'Network error contacting GoatCounter.'
+        except (ValueError, KeyError, TypeError):
+            message = 'Unexpected location response format.'
+            break
+        if attempt < 2:
             time.sleep(3)
+    if codes is None:
+        print(f'::error::Atlas unchanged. {message}')
+        raise SystemExit(1)
     path.write_text(json.dumps(dict(site=site, regions=codes), separators=(',', ':')) + '\n')
 
 
