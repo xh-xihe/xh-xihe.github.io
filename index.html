@@ -29,6 +29,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-400-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="assets/atlas/atlas.css">
 
 <script type="application/ld+json">
 {
@@ -819,10 +820,46 @@
 </main>
 <footer class="foot">
   <span>© <span class="yr-now">2026</span> Xi He</span>
+<button hidden class="va-open" aria-haspopup="dialog" aria-controls="va">
+  <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" fill="none">
+    <circle cx="18" cy="18" r="11.5" fill="var(--soft)" stroke="currentColor" stroke-width="1.4"/>
+    <g stroke="currentColor" stroke-width="1.15" transform="rotate(19 18 18)"><ellipse cx="18" cy="18" rx="5.7" ry="11.5"/><path d="M7 18h22M9 11.5q9 4 18 0M9 24.5q9-4 18 0"/></g>
+    <g class="va-orbit"><ellipse cx="18" cy="18" rx="17" ry="5.5" transform="rotate(-32 18 18)" stroke="var(--rust)" stroke-width="1.1"/><circle cx="32.4" cy="9" r="2.4" fill="var(--rust)"/></g>
+  </svg>
+  <span class="en">Reader atlas</span><span class="zh">访客足迹</span>
+</button>
   <a class="more" href="#home"><span class="en">Back to top</span><span class="zh">返回顶部</span><svg aria-hidden="true" class="ico"><use href="#i-up"/></svg></a>
 </footer>
 </div>
 </div>
+<dialog id="va" aria-labelledby="va-title">
+<div id="va-inner">
+ <div class="va-space">
+   <div class="va-key"><span class="va-star">✦</span> UT Dallas</div>
+   <div class="va-control"><button id="va-center" aria-label="恢复视角"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg></button><button id="va-play"></button></div>
+   <canvas id="va-sphere" tabindex="0" role="group" aria-describedby="va-guide"></canvas>
+   <div class="va-track"><div id="va-place" aria-live="polite"></div><div id="va-guide"></div></div>
+ </div>
+ <div class="va-paper">
+  <div class="va-flex va-meta">
+    <span id="va-kicker"></span>
+    <button id="va-lang"></button>
+    <button id="va-close" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <h2 id="va-title"></h2>
+  <p id="va-intro"></p>
+  <div class="va-meta" id="va-summary" role="status"></div>
+  <div id="va-list"></div>
+  <div id="va-note"></div>
+  <details id="va-privacy">
+    <summary><span class="en">About these statistics</span><span class="zh">关于访客统计</span></summary>
+    <p class="en">GoatCounter counts page visits and selected link clicks without analytics cookies. It uses the network address to estimate the region and may receive the referring site. This page respects Do Not Track and Global Privacy Control.</p>
+    <p class="zh">GoatCounter 统计主页访问和部分链接点击，不使用统计 Cookie。它会根据网络地址估算地区，并可能接收来源网站信息。开启浏览器的“请勿跟踪”或“全球隐私控制”即可停用统计。</p>
+    <a href="https://www.goatcounter.com/privacy" rel="noopener noreferrer" target="_blank"><span class="en">GoatCounter privacy policy</span><span class="zh">GoatCounter 隐私政策</span></a>
+  </details>
+ </div>
+</div>
+</dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 
@@ -1144,5 +1181,6 @@
 
 <script src="script.js?v=9"></script>
 <script src="previews.js?v=2"></script>
+<script src="assets/atlas/readers.js"></script>
 </body>
 </html>

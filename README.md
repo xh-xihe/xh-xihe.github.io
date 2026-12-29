@@ -3,8 +3,8 @@
 Academic homepage of **Xi He** — Research Associate, Department of Physics,
 The University of Texas at Dallas.
 
-A hand-written static site. No build step, no framework, no third-party requests.
-Open `index.html` in a browser and it works.
+A hand-written static site. No build step or framework. Fonts and maps are served locally. See Reader atlas for analytics.
+Serve the directory over HTTP for the interactive globe.
 
 ```
 index.html      all content + the paper-teaser SVG sprite
@@ -106,9 +106,8 @@ while it loads.
 
 ## Citation counts
 
-Each publication with a DOI shows its citation count on the venue line. The number
-is **baked into `index.html`**, not fetched by the browser — so the page keeps its
-zero-third-party-request property and the count is still there with JavaScript off.
+Each publication with a DOI shows its citation count on the venue line. These counts
+are stored in `index.html` so they remain visible when JavaScript is disabled.
 
 ```bash
 python tools/update-citations.py            # rewrite the counts from OpenAlex
@@ -131,12 +130,25 @@ of counts drops by more than a third and exits non-zero instead.
 
 ## Deployment
 
-Two workflows, deliberately separate:
+Publishing and scheduled updates use separate workflows.
 
 | | trigger | what it does |
 |---|---|---|
 | `deploy.yml` | push to `main` | builds and publishes. Read-only token, no external calls — a push must not be able to fail on a third party being reachable. |
 | `refresh-citations.yml` | Monday 04:17 UTC, or manually | refreshes the counts from OpenAlex, commits, then publishes. |
+| `reader-atlas.yml` | Daily 09:43 UTC, configuration changes, or manually | Refresh location coverage and publish only if it changed. |
+
+## Reader atlas
+
+The public globe uses [Natural Earth land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) sampled as little-endian int16 longitude/latitude pairs in hundredths of a degree, and representative coordinates adapted from [Google Public Data](https://developers.google.com/public-data/docs/canonical/countries_csv) (CC BY 4.0) with rounded and supplemental points. Each point represents a region. Arcs are illustrative.
+
+The published snapshot contains only the public site slug and alphabetically sorted region codes. A region needs at least three homepage visits in a rolling 30-day window. Clicks do not count toward coverage. Empty maps show the campus only. A failed refresh leaves the previous snapshot intact.
+
+Keep the GoatCounter dashboard login-only and its public visitor counter disabled. Use a stats-only token in GitHub Actions secret `GOATCOUNTER_READ_TOKEN`. Run **Actions → Reader atlas** after adding or rotating it. The first successful query enables the configured site slug (default `xh-xihe`, override with the repository variable `GOATCOUNTER_SITE`). No credential belongs in the repository. To disable collection, disable the scheduled atlas workflow before setting `site` to null and `regions` to an empty array in `assets/atlas/regions.json`.
+
+The production homepage submits a [counter request](https://www.goatcounter.com/help/pixel) for the homepage and named link clicks only. The counter omits analytics cookies, the page query string, fragment identifiers, search terms and full referrer paths. The provider receives network metadata, the referring origin when available and the event name. Global Privacy Control and Do Not Track disable these requests. Event counts represent clicks, not downloads or citations.
+
+## Pages configuration
 
 **Prerequisite that is not visible from the workflow files:** the repository must
 have *Settings → Pages → Source* set to **GitHub Actions**. A `username.github.io`
@@ -165,7 +177,7 @@ Needed because the fonts are loaded over HTTP; `file://` will not serve them.
 ## Regenerating the fonts
 
 `assets/fonts/` holds variable-font subsets pulled once from Google Fonts and
-committed, so the page makes **zero third-party requests** and renders
+committed, so the fonts require no remote service and render
 identically in mainland China. To refresh them, re-download the CSS that
 `fonts.css` was generated from and re-run the extraction — or just leave them;
 they do not go stale.
