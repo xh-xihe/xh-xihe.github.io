@@ -56,7 +56,7 @@
       else if (/^https?:\/\//.test(document.referrer)) params.set('r', new URL(document.referrer).origin);
       fetch('https://' + data.site + '.goatcounter.com/count?' + params, {
         method:'GET', mode:'no-cors', credentials:'omit', cache:'no-store',
-        referrerPolicy:'no-referrer', keepalive:true, redirect:'error'
+        referrerPolicy:'no-referrer', keepalive:true
       }).catch(() => {});
     });
   }
