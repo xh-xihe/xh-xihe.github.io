@@ -1,0 +1,87 @@
+html:has(#va[open]){overflow:hidden}
+.va-open{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:550;min-height:44px;color:var(--accent)}
+.va-orbit{transform-origin:center;transition:transform .65s ease}
+.va-open:hover .va-orbit{transform:rotate(180deg)}
+.va-open:hover{color:var(--rust)}
+#va{margin:auto;padding:0;width:min(952px,94vw);border:0;border-radius:20px;max-height:94dvh;background:var(--bg);color:var(--text);box-shadow:0 34px 110px #030f2859;overscroll-behavior:contain;scrollbar-width:thin}
+#va::backdrop{background:rgba(12,24,40,.45);backdrop-filter:blur(5px)}
+#va[open]{animation:va-in .3s var(--ease)}
+@keyframes va-in{from{opacity:0;transform:translateY(7px) scale(.98)}}
+#va-inner{display:grid;grid-template-columns:54% 46%}
+#va .va-space{position:relative;isolation:isolate;min-width:0;background:#07162b;color:#e1eeff;display:grid;place-items:center;overflow:hidden}
+#va-sphere{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-5px}
+#va-sphere:active{cursor:grabbing}
+.va-key,.va-control,.va-track{position:absolute;z-index:1;display:flex;align-items:center}
+.va-key{left:24px;top:21px;gap:8px;pointer-events:none;font:500 13px var(--sans);letter-spacing:.02em}
+.va-star{color:#ffb56c;font-size:22px;text-shadow:0 0 12px #ff993bbb}
+.va-control{gap:8px;right:21px;top:16px}
+#va button{display:inline-flex;align-items:center;justify-content:center}
+#va :focus-visible{outline:2px solid #469ddb;outline-offset:1px}
+#va #va-sphere:focus-visible{outline-offset:-3px}
+#va button svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px}
+.va-control button,#va-close{width:34px;height:34px;border-radius:50%}
+.va-control button{border:1px solid #b4ceff38;background:#739cce12}
+.va-control button:hover{background:#aacaff30}
+.va-track{bottom:22px;inset-inline:0;flex-direction:column;pointer-events:none;gap:4px}
+#va-place{font-size:15px;letter-spacing:.015em;font-weight:550}
+#va-guide{font-size:12px;color:#a7bedb}
+.va-paper{min-width:0;padding:22px clamp(22px,3vw,34px) 20px}
+.va-flex{display:flex;align-items:center;justify-content:space-between}
+.va-meta{font-size:12px;font-weight:550;gap:12px}
+#va-kicker{color:var(--rust);letter-spacing:.055em;display:flex;align-items:center;gap:7px}
+#va-kicker:before{content:'';background:currentColor;width:6px;height:6px;border-radius:50%}
+#va-lang{margin-left:auto;min-height:34px;min-width:30px;color:var(--accent)}
+#va-close{background:var(--soft);color:var(--ink)}
+#va-close:hover{background:var(--tint)}
+#va h2{font-size:clamp(28px,3.15vw,36px);font-weight:550}
+#va:lang(zh) h2{font-size:29px;font-weight:650}
+#va-list{margin-block:8px;height:202px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain}
+#va .va-row{display:grid;width:100%;grid-template-columns:24px 1fr 20px;align-items:center;gap:8px;border-radius:8px;min-height:41px;font-size:13px;padding:0 8px;text-align:left;font-variant-numeric:tabular-nums}
+#va .va-row:focus-visible{outline-offset:-2px}
+#va button.va-row:is([aria-pressed=true],:hover){background:var(--soft)}
+.va-row>span:first-child{font-size:17px;text-align:center;display:grid;place-items:center;color:var(--accent)}
+#va-note{border-top:1px solid var(--line);padding-top:13px;font-size:12px;color:var(--muted);line-height:1.55}
+@media(max-width:790px){
+ #va{width:min(95vw,485px);max-height:96dvh;border-radius:16px}
+ #va-inner{grid-template-columns:1fr}
+ .va-space{height:clamp(258px,40dvh,390px)}
+ .va-key{top:12px;left:15px;font-size:11px}
+ .va-control{top:11px;right:auto;left:10px;flex-direction:column;gap:6px;transform:translateY(35px)}
+ .va-track{bottom:9px;gap:1px}
+ #va-place{font-size:13px}#va-guide{font-size:11px}
+ .va-paper{padding:13px 19px 15px}
+ #va h2,#va:lang(zh) h2{font-size:25px}
+ #va-close{position:absolute;top:12px;right:12px;z-index:3;background:#122a44;color:white;border:1px solid #ffffff40}
+ #va-close:hover{background:#285074}
+ .va-meta,#va-lang{min-height:24px}
+ #va-list{height:132px;margin-block:5px}
+ #va .va-row{grid-template-columns:22px 1fr 18px;gap:6px;padding:0 4px;font-size:12px}
+ #va-note{padding-top:9px;font-size:11px}
+}
+@media(max-width:520px){.foot{gap:5px;font-size:12px}.va-open,.foot .more{font-size:12px;gap:4px}.va-open svg{width:26px}.foot .more span{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}}
+@media(prefers-reduced-motion:reduce){#va[open],.va-open .va-orbit{animation:none;transition:none}}
+
+#va h2{margin:21px 0 10px}
+#va-intro{font:italic 18px/1.42 var(--serif);color:var(--muted);margin:0 0 25px}
+#va:lang(zh) #va-intro{font:15px/1.6 var(--sans)}
+#va-summary{color:var(--accent);padding-bottom:10px;border-bottom:1px solid var(--line)}
+#va-list{display:flex;flex-direction:column}
+#va .va-row svg{width:15px;height:15px;color:var(--muted);opacity:.7}
+#va .va-row[aria-pressed=true] svg{color:var(--rust);opacity:1}
+#va .va-row[aria-pressed=true]{color:var(--accent)}
+#va .va-campus{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:4px 16px;text-align:left;background:var(--soft);border-radius:14px;padding:22px;margin:auto 0;color:var(--ink);font-weight:550}
+#va .va-campus:hover{background:var(--tint)}
+#va .va-campus svg{grid-row:1/3;width:28px;height:28px;color:var(--rust)}
+.va-campus small{font-size:12px;font-weight:400;color:var(--muted)}
+@media(max-width:790px){
+ #va h2{margin:6px 0}
+ #va #va-intro,#va:lang(zh) #va-intro{margin-bottom:12px;font-size:14px}
+ #va-summary{padding-bottom:5px}
+ #va .va-campus{padding:15px}
+}
+@media print{#va,.va-open{display:none!important}}
+
+#va-privacy{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.55}
+#va-privacy summary{color:var(--accent)}
+#va-privacy p{margin:6px 0}
+.va-open[aria-busy=true]{cursor:progress}
