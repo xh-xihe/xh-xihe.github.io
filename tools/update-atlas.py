@@ -53,6 +53,9 @@ def refresh():
     if not site or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,61}', site):
         raise ValueError('Missing site')
     token = os.environ['GOATCOUNTER_READ_TOKEN'].strip()
+    # Do not send authenticator enrollment codes to the reporting endpoint.
+    if re.fullmatch(r'[A-Z2-7]{32}', token, flags=re.I):
+        raise SystemExit('Use a Read statistics token from /user/api, never an MFA setup key.')
     if not token or not token.isascii() or any(ch.isspace() for ch in token):
         raise SystemExit('Expected the raw GoatCounter API token only.')
     opener = build_opener(NoRedirects())
