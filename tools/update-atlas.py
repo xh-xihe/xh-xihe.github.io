@@ -47,7 +47,7 @@ def coverage(fetch, now):
 
 def refresh():
     path = ATLAS / 'regions.json'
-    site = json.loads(path.read_text())['site']
+    site = os.environ.get('GOATCOUNTER_SITE') or json.loads(path.read_text())['site']
     if not site or not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,61}', site):
         raise ValueError('Missing site')
     token = os.environ['GOATCOUNTER_READ_TOKEN'].strip()
